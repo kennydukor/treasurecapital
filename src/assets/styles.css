@@ -118,7 +118,7 @@ abbr[title] { text-decoration: none; }
 .licences { border-bottom: 1px solid var(--line); background: #fff; }
 .licences-inner { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; padding-top: 28px; padding-bottom: 28px; }
 .licences-title { font-size: 1.2rem; margin: 0; }
-.licence-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0; }
+.licence-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; margin: 0; }
 .licence { padding: 4px 24px; border-left: 1px solid var(--line); }
 .licence dt { font-weight: 600; color: var(--navy); }
 .licence dt abbr { font-weight: 700; margin-right: 4px; }

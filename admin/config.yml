@@ -199,6 +199,7 @@ collections:
               - { name: short, label: Regulator (short), widget: string }
               - { name: type, label: Licence or registration, widget: string }
               - { name: number, label: Number, widget: string }
+              - { name: date, label: Date registered, widget: string, required: false }
               - { name: registerUrl, label: Link to public register, widget: string, required: false }
           - { name: regulatoryStatement, label: Footer regulatory statement, widget: text }
           - name: engagementSteps

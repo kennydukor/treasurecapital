@@ -191,7 +191,7 @@ const licencePanel = () => `<section class="licences" aria-labelledby="licences-
     <h2 id="licences-h" class="licences-title">Regulated in Nigeria</h2>
     <dl class="licence-list">${S.licences
       .map(
-        (l) => `<div class="licence"><dt><abbr title="${esc(l.regulator)}">${esc(l.short)}</abbr> ${esc(l.type)}</dt><dd>${esc(l.number)}${
+        (l) => `<div class="licence"><dt><abbr title="${esc(l.regulator)}">${esc(l.short)}</abbr> ${esc(l.type)}</dt><dd>${esc(l.number)}${l.date ? `, since ${esc(l.date)}` : ""}${
           l.registerUrl ? ` <a href="${esc(l.registerUrl)}" rel="noopener">Check the register</a>` : ""
         }</dd></div>`
       )
@@ -317,7 +317,7 @@ function buildAbout() {
       <div><dt>Incorporated</dt><dd>${esc(S.incorporated)}, under the Companies and Allied Matters Act</dd></div>
       <div><dt>Company number</dt><dd>${esc(S.rcNumber)}</dd></div>
       <div><dt>Head office</dt><dd>${S.addressLines.map(esc).join(", ")}</dd></div>
-      ${S.licences.map((l) => `<div><dt>${esc(l.type)}</dt><dd>${esc(l.regulator)}, ${esc(l.number)}</dd></div>`).join("")}
+      ${S.licences.map((l) => `<div><dt>${esc(l.type)}</dt><dd>${esc(l.regulator)}, ${esc(l.number)}${l.date ? `, registered ${esc(l.date)}` : ""}</dd></div>`).join("")}
     </dl>
   </div>
 </section>

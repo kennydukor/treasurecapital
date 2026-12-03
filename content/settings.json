@@ -19,15 +19,9 @@
     {
       "regulator": "Securities and Exchange Commission, Nigeria",
       "short": "SEC",
-      "type": "Issuing House",
-      "number": "[Registration no.]",
-      "registerUrl": "https://sec.gov.ng"
-    },
-    {
-      "regulator": "Securities and Exchange Commission, Nigeria",
-      "short": "SEC",
-      "type": "Corporate Investment Adviser",
-      "number": "[Registration no.]",
+      "type": "Issuing House and Corporate Investment Adviser",
+      "number": "Registration no. 1599",
+      "date": "15 November 2017",
       "registerUrl": "https://sec.gov.ng"
     },
     {
@@ -35,6 +29,7 @@
       "short": "CBN",
       "type": "Bureau de Change",
       "number": "[Licence no.]",
+      "date": "",
       "registerUrl": "https://www.cbn.gov.ng"
     }
   ],
