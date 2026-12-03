@@ -1,0 +1,64 @@
+{
+  "companyName": "Treasure Capital & Trusts Limited",
+  "shortName": "Treasure Capital",
+  "siteUrl": "https://treasurecapitalng.com",
+  "rcNumber": "RC 794385",
+  "incorporated": "2 January 2009",
+  "addressLines": [
+    "55G Adebisi Omotola Close",
+    "Off Samuel Adedoyin Street",
+    "Victoria Island, Lagos",
+    "Nigeria"
+  ],
+  "mapUrl": "https://www.google.com/maps/search/?api=1&query=55G+Adebisi+Omotola+Close+Victoria+Island+Lagos",
+  "phone": "+234 803 405 0417",
+  "email": "enquiries@treasurecapitalng.com",
+  "officeHours": "Monday to Friday, 8am to 5pm (WAT)",
+  "linkedin": "",
+  "licences": [
+    {
+      "regulator": "Securities and Exchange Commission, Nigeria",
+      "short": "SEC",
+      "type": "Issuing House",
+      "number": "[Registration no.]",
+      "registerUrl": "https://sec.gov.ng"
+    },
+    {
+      "regulator": "Securities and Exchange Commission, Nigeria",
+      "short": "SEC",
+      "type": "Corporate Investment Adviser",
+      "number": "[Registration no.]",
+      "registerUrl": "https://sec.gov.ng"
+    },
+    {
+      "regulator": "Central Bank of Nigeria",
+      "short": "CBN",
+      "type": "Bureau de Change",
+      "number": "[Licence no.]",
+      "registerUrl": "https://www.cbn.gov.ng"
+    }
+  ],
+  "regulatoryStatement": "Treasure Capital & Trusts Limited is registered with the Securities and Exchange Commission, Nigeria, as an Issuing House and Corporate Investment Adviser, and licensed by the Central Bank of Nigeria as a Bureau de Change. The company operates within the scope of its regulatory approvals.",
+  "engagementSteps": [
+    {
+      "title": "Initial discussion",
+      "text": "We meet your team to understand the objective, the timetable and the constraints. There is no charge for this first conversation."
+    },
+    {
+      "title": "Assessment",
+      "text": "We review your financial position and the options open to you, and tell you plainly which ones are workable."
+    },
+    {
+      "title": "Proposal and mandate",
+      "text": "We set out the recommended approach, our role, the timeline and our fees in a written mandate."
+    },
+    {
+      "title": "Execution",
+      "text": "We run the work, coordinate lawyers, auditors, trustees and regulators, and report to you at each stage."
+    },
+    {
+      "title": "Completion and follow-up",
+      "text": "After closing we stay involved for reporting, compliance and the next decision."
+    }
+  ]
+}

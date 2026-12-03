@@ -1,0 +1,209 @@
+# Decap CMS configuration for treasurecapitalng.com
+# Editors log in at https://treasurecapitalng.com/admin/ (Netlify Identity + Git Gateway).
+backend:
+  name: git-gateway
+  branch: main
+
+# Uncomment to edit locally with `npx decap-server`
+# local_backend: true
+
+publish_mode: editorial_workflow   # drafts go through Draft > In review > Ready before publishing
+site_url: https://treasurecapitalng.com
+logo_url: /assets/mark.svg
+media_folder: src/assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  # ------------------------------------------------------------ Insights
+  - name: insights
+    label: Insights
+    label_singular: Article
+    folder: content/insights
+    format: json
+    extension: json
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{date}})"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Publication date, widget: datetime, format: "YYYY-MM-DD", date_format: "D MMMM YYYY", time_format: false }
+      - { name: author, label: Author, widget: string, default: "Treasure Capital Research" }
+      - name: topic
+        label: Topic
+        widget: select
+        options: ["Capital markets", "Corporate finance", "Investment markets", "Regulation and policy", "Economic developments"]
+      - { name: summary, label: Summary (shown on cards and in Google), widget: text, hint: "One or two sentences, under 160 characters." }
+      - { name: image, label: Cover image, widget: image, hint: "1200 × 675 pixels." }
+      - { name: readingMinutes, label: Reading time (minutes), widget: number, default: 3, value_type: int }
+      - { name: body, label: Article, widget: markdown }
+      - { name: draft, label: Hide from site, widget: boolean, default: false, required: false }
+
+  # ------------------------------------------------------------ Transactions
+  - name: transactions
+    label: Transactions
+    label_singular: Transaction
+    folder: content/transactions
+    format: json
+    extension: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: issuer
+    summary: "{{issuer}}: {{instrument}} ({{year}})"
+    fields:
+      - { name: issuer, label: Client or issuer, widget: string, hint: "Use a description such as 'A state government' if the client must not be named." }
+      - { name: instrument, label: Instrument or mandate, widget: string }
+      - name: category
+        label: Category
+        widget: select
+        options: ["Debt capital markets", "Equity capital markets", "Public sector", "Restructuring", "Infrastructure", "Treasury and markets", "Advisory"]
+      - { name: size, label: Size, widget: string, hint: "For example ₦25 billion" }
+      - { name: year, label: Year, widget: string }
+      - { name: role, label: Our role, widget: string }
+      - { name: order, label: Display order, widget: number, value_type: int, default: 10 }
+      - { name: sample, label: Sample entry (remove before launch), widget: boolean, default: false, required: false }
+
+  # ------------------------------------------------------------ Services
+  - name: services
+    label: Services
+    label_singular: Service
+    folder: content/services
+    format: json
+    extension: json
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: group
+        label: Group
+        widget: select
+        options: ["Capital markets", "Treasury and markets", "Advisory"]
+      - { name: order, label: Display order, widget: number, value_type: int }
+      - { name: summary, label: Summary (one sentence), widget: text }
+      - { name: intro, label: Introduction, widget: text }
+      - name: whatWeDo
+        label: What we do
+        widget: list
+        field: { name: item, label: Item, widget: string }
+      - { name: note, label: Note (optional), widget: text, required: false }
+      - { name: seoTitle, label: Search title, widget: string, hint: "Under 60 characters." }
+      - { name: seoDescription, label: Search description, widget: text, hint: "Under 155 characters." }
+
+  # ------------------------------------------------------------ Leadership
+  - name: leadership
+    label: Leadership
+    label_singular: Person
+    folder: content/leadership
+    format: json
+    extension: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: name
+    fields:
+      - { name: name, label: Name, widget: string }
+      - { name: role, label: Role, widget: string }
+      - { name: order, label: Display order, widget: number, value_type: int }
+      - { name: photo, label: Portrait, widget: image, hint: "Portrait 5:6, at least 600 × 720 pixels, same background for everyone." }
+      - { name: summary, label: Short biography (40 to 60 words), widget: text }
+      - { name: bio, label: Full biography, widget: markdown }
+      - { name: linkedin, label: LinkedIn URL, widget: string, required: false }
+
+  # ------------------------------------------------------------ Pages
+  - name: pages
+    label: Pages
+    files:
+      - name: home
+        label: Home page
+        file: content/pages/home.json
+        format: json
+        fields:
+          - { name: seoTitle, label: Search title, widget: string }
+          - { name: seoDescription, label: Search description, widget: text }
+          - { name: heroTitle, label: Headline, widget: string }
+          - { name: heroText, label: Introduction, widget: text }
+          - { name: heroImage, label: Hero image, widget: image }
+          - { name: heroImageAlt, label: Hero image description, widget: string }
+          - name: facts
+            label: Key facts
+            widget: list
+            max: 3
+            fields:
+              - { name: value, label: Fact, widget: string }
+              - { name: label, label: Explanation, widget: string }
+          - name: audiences
+            label: Who we work with
+            widget: list
+            field: { name: item, label: Client type, widget: string }
+          - { name: closingTitle, label: Closing heading, widget: string }
+          - { name: closingText, label: Closing text, widget: text }
+      - name: about
+        label: About page
+        file: content/pages/about.json
+        format: json
+        fields:
+          - { name: seoTitle, label: Search title, widget: string }
+          - { name: seoDescription, label: Search description, widget: text }
+          - { name: title, label: Heading, widget: string }
+          - { name: intro, label: Introduction, widget: text }
+          - { name: body, label: Body, widget: markdown }
+          - { name: image, label: Image, widget: image }
+          - { name: imageAlt, label: Image description, widget: string }
+          - name: principles
+            label: Principles
+            widget: list
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+      - name: careers
+        label: Careers page
+        file: content/pages/careers.json
+        format: json
+        fields: &simple
+          - { name: seoTitle, label: Search title, widget: string }
+          - { name: seoDescription, label: Search description, widget: text }
+          - { name: title, label: Heading, widget: string }
+          - { name: draftNote, label: Draft note (page is hidden from Google while this is filled in), widget: string, required: false }
+          - { name: body, label: Body, widget: markdown }
+      - { name: privacy, label: Privacy notice, file: content/pages/privacy.json, format: json, fields: *simple }
+      - { name: disclaimer, label: Disclaimer, file: content/pages/disclaimer.json, format: json, fields: *simple }
+
+  # ------------------------------------------------------------ Settings
+  - name: settings
+    label: Settings
+    files:
+      - name: settings
+        label: Company details and licences
+        file: content/settings.json
+        format: json
+        fields:
+          - { name: companyName, label: Company name, widget: string }
+          - { name: shortName, label: Short name, widget: string }
+          - { name: siteUrl, label: Site address, widget: string }
+          - { name: rcNumber, label: RC number, widget: string }
+          - { name: incorporated, label: Date of incorporation, widget: string }
+          - name: addressLines
+            label: Address lines
+            widget: list
+            field: { name: line, label: Line, widget: string }
+          - { name: mapUrl, label: Google Maps link, widget: string }
+          - { name: phone, label: Main telephone, widget: string }
+          - { name: email, label: Enquiries email, widget: string }
+          - { name: officeHours, label: Office hours, widget: string }
+          - { name: linkedin, label: Company LinkedIn URL, widget: string, required: false }
+          - name: licences
+            label: Licences
+            widget: list
+            summary: "{{short}}: {{type}}"
+            fields:
+              - { name: regulator, label: Regulator (full name), widget: string }
+              - { name: short, label: Regulator (short), widget: string }
+              - { name: type, label: Licence or registration, widget: string }
+              - { name: number, label: Number, widget: string }
+              - { name: registerUrl, label: Link to public register, widget: string, required: false }
+          - { name: regulatoryStatement, label: Footer regulatory statement, widget: text }
+          - name: engagementSteps
+            label: How an engagement runs
+            widget: list
+            fields:
+              - { name: title, label: Step, widget: string }
+              - { name: text, label: Description, widget: text }

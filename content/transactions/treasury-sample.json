@@ -1,0 +1,10 @@
+{
+  "issuer": "Pension fund administrator",
+  "instrument": "Government securities portfolio",
+  "category": "Treasury and markets",
+  "size": "₦[amount]",
+  "year": "[Year]",
+  "role": "Investment adviser",
+  "order": 6,
+  "sample": true
+}

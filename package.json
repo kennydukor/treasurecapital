@@ -1,0 +1,17 @@
+{
+  "name": "treasure-capital-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Website for Treasure Capital & Trusts Limited (treasurecapitalng.com)",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "npx serve dist"
+  },
+  "dependencies": {
+    "marked": "^18.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

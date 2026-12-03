@@ -1,0 +1,11 @@
+# Old Mobirise pages to new URLs (keeps existing links and Google rankings)
+/index.html      /                 301
+/aboutus.html    /about/           301
+/services.html   /services/        301
+/contact.html    /contact/         301
+/careers.html    /careers/         301
+
+# Files from the old, compromised server: tell search engines they are gone
+/lockindex.php           /404.html  404
+/sitemap-index.xml       /sitemap.xml  301
+/sitemap-index-1.xml     /sitemap.xml  301

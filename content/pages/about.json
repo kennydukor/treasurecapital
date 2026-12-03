@@ -1,0 +1,27 @@
+{
+  "seoTitle": "About Treasure Capital & Trusts | Lagos financial services since 2009",
+  "seoDescription": "Who we are: a Lagos financial services firm incorporated in 2009, registered with the SEC and licensed by the CBN. Our approach, governance and licences.",
+  "title": "About Treasure Capital",
+  "intro": "Treasure Capital & Trusts Limited is a Lagos financial services firm. We provide capital markets, corporate finance, treasury and investment services to businesses, institutions and public-sector organisations.",
+  "body": "Our work has one objective: to help clients make better-informed financial decisions and find practical solutions to their funding, transaction and investment needs.\n\nNo two organisations have the same financial circumstances. A company financing expansion needs something different from an institution managing investment resources, or a state government considering a bond. So we start by understanding the client's objectives, financial position and constraints before we look at the options.",
+  "image": "/assets/placeholders/office.svg",
+  "imageAlt": "Placeholder: the Treasure Capital office in Victoria Island",
+  "principles": [
+    {
+      "title": "Understanding",
+      "text": "We take time to understand the client's business, financial position, objectives and constraints."
+    },
+    {
+      "title": "Sound analysis",
+      "text": "We apply financial analysis and market knowledge to assess the options and what each one implies."
+    },
+    {
+      "title": "Practical solutions",
+      "text": "We recommend what addresses the client's actual need, not structures that are merely available."
+    },
+    {
+      "title": "Professional standards",
+      "text": "We act with transparency and accountability, and within our regulatory permissions on every transaction."
+    }
+  ]
+}

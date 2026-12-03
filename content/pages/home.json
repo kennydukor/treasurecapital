@@ -1,0 +1,31 @@
+{
+  "seoTitle": "Treasure Capital & Trusts | Issuing House and Investment Adviser, Lagos",
+  "seoDescription": "SEC-registered Issuing House and Corporate Investment Adviser in Lagos. Capital raising, debt structuring, treasury, government securities and advisory since 2009.",
+  "heroTitle": "Practical financial solutions. Sound transaction structuring.",
+  "heroText": "Treasure Capital helps businesses, institutions and public-sector organisations raise capital, structure transactions and manage financial resources, with a clear understanding of the Nigerian market.",
+  "heroImage": "/assets/placeholders/hero-lagos.svg",
+  "heroImageAlt": "Placeholder: Lagos skyline from Victoria Island",
+  "facts": [
+    {
+      "value": "Since 2009",
+      "label": "Advising from our head office in Victoria Island, Lagos"
+    },
+    {
+      "value": "SEC and CBN",
+      "label": "Registered and licensed by both regulators"
+    },
+    {
+      "value": "Bank-trained team",
+      "label": "Directors from treasury, credit and dealing roles at Nigerian and international banks"
+    }
+  ],
+  "audiences": [
+    "Corporates and privately owned businesses",
+    "Federal, state and local government institutions",
+    "Banks and other financial institutions",
+    "Pension funds, insurers and other institutional investors",
+    "Organisations seeking capital or evaluating investments"
+  ],
+  "closingTitle": "Let's discuss your financial requirements.",
+  "closingText": "If your organisation is considering a capital raise, evaluating a transaction or needs support with an investment matter, we would be pleased to hear from you."
+}

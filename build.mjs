@@ -1,0 +1,601 @@
+// Static site build for treasurecapitalng.com
+// Reads JSON content (edited in Decap CMS at /admin) and writes plain HTML to dist/.
+// One dependency: marked (Markdown to HTML). Run: npm run build
+
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { marked } from "marked";
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const OUT = path.join(ROOT, "dist");
+const CONTENT = path.join(ROOT, "content");
+
+// ---------------------------------------------------------------- helpers
+const readJson = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
+const readDir = (dir) =>
+  fs.existsSync(path.join(CONTENT, dir))
+    ? fs.readdirSync(path.join(CONTENT, dir))
+        .filter((f) => f.endsWith(".json"))
+        .map((f) => ({ slug: f.replace(/\.json$/, ""), ...readJson(path.join(CONTENT, dir, f)) }))
+    : [];
+const esc = (s = "") =>
+  String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const md = (s = "") => marked.parse(String(s));
+const byOrder = (a, b) => (a.order ?? 99) - (b.order ?? 99);
+const fmtDate = (iso) =>
+  new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const write = (rel, html) => {
+  const p = path.join(OUT, rel);
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, html);
+};
+const copyDir = (from, to) => {
+  if (!fs.existsSync(from)) return;
+  fs.mkdirSync(to, { recursive: true });
+  for (const e of fs.readdirSync(from, { withFileTypes: true })) {
+    const a = path.join(from, e.name), b = path.join(to, e.name);
+    e.isDirectory() ? copyDir(a, b) : fs.copyFileSync(a, b);
+  }
+};
+
+// ---------------------------------------------------------------- content
+const S = readJson(path.join(CONTENT, "settings.json"));
+const page = (n) => readJson(path.join(CONTENT, "pages", n + ".json"));
+const home = page("home"), about = page("about");
+const services = readDir("services").sort(byOrder);
+const leaders = readDir("leadership").sort(byOrder);
+const transactions = readDir("transactions").sort(byOrder);
+const insights = readDir("insights").filter((i) => !i.draft).sort((a, b) => b.date.localeCompare(a.date));
+const GROUPS = [...new Set(services.map((s) => s.group))];
+const SITE = S.siteUrl.replace(/\/$/, "");
+const YEAR = new Date().getFullYear();
+const sitemap = [];
+
+// ---------------------------------------------------------------- shared markup
+const markSvg = `<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M3 0H26A14 14 0 0 1 40 14V37A3 3 0 0 1 37 40H14A14 14 0 0 1 0 26V3A3 3 0 0 1 3 0Z" fill="#1477C5" transform="translate(6 4) scale(1.12)"/><path d="M3 0H26A14 14 0 0 1 40 14V37A3 3 0 0 1 37 40H14A14 14 0 0 1 0 26V3A3 3 0 0 1 3 0Z" fill="#F2D21B" transform="translate(58 14) scale(0.86)"/><path d="M3 0H26A14 14 0 0 1 40 14V37A3 3 0 0 1 37 40H14A14 14 0 0 1 0 26V3A3 3 0 0 1 3 0Z" fill="#D7261E" transform="translate(16 56) scale(0.9)"/></svg>`;
+
+const NAV = [
+  ["/about/", "About"],
+  ["/services/", "Services"],
+  ["/transactions/", "Transactions"],
+  ["/insights/", "Insights"],
+];
+
+const orgLd = {
+  "@context": "https://schema.org",
+  "@type": "FinancialService",
+  name: S.companyName,
+  url: SITE + "/",
+  logo: SITE + "/assets/mark.svg",
+  image: SITE + "/assets/og-default.png",
+  telephone: S.phone,
+  email: S.email,
+  foundingDate: "2009-01-02",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "55G Adebisi Omotola Close, Off Samuel Adedoyin Street",
+    addressLocality: "Victoria Island, Lagos",
+    addressCountry: "NG",
+  },
+  areaServed: "NG",
+};
+
+function header(active) {
+  const links = NAV.map(
+    ([href, label]) =>
+      `<li><a href="${href}"${active.startsWith(href) ? ' aria-current="page"' : ""}>${label}</a></li>`
+  ).join("");
+  return `<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="${esc(S.companyName)}, home">${markSvg}<span class="brand-name">Treasure Capital <span class="amp">&amp;</span> Trusts</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>${links}<li><a class="btn btn-small" href="/contact/"${active.startsWith("/contact/") ? ' aria-current="page"' : ""}>Contact us</a></li></ul>
+    </nav>
+  </div>
+</header>`;
+}
+
+function footer() {
+  return `<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand brand-footer" href="/">${markSvg}<span class="brand-name">Treasure Capital <span class="amp">&amp;</span> Trusts</span></a>
+        <address>${S.addressLines.map(esc).join("<br>")}</address>
+      </div>
+      <div>
+        <h2 class="footer-h">Firm</h2>
+        <ul><li><a href="/about/">About</a></li><li><a href="/about/leadership/">Leadership</a></li><li><a href="/transactions/">Transactions</a></li><li><a href="/insights/">Insights</a></li><li><a href="/careers/">Careers</a></li></ul>
+      </div>
+      <div>
+        <h2 class="footer-h">Services</h2>
+        <ul>${services.map((s) => `<li><a href="/services/${s.slug}/">${esc(s.title)}</a></li>`).join("")}</ul>
+      </div>
+      <div>
+        <h2 class="footer-h">Contact</h2>
+        <ul><li><a href="tel:${S.phone.replace(/\s/g, "")}">${esc(S.phone)}</a></li><li><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></li><li>${esc(S.officeHours)}</li></ul>
+      </div>
+    </div>
+    <p class="regulatory">${esc(S.regulatoryStatement)}</p>
+    <div class="footer-base">
+      <p>&copy; ${YEAR} ${esc(S.companyName)}. ${esc(S.rcNumber)}.</p>
+      <ul><li><a href="/privacy/">Privacy notice</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/sitemap.xml">Sitemap</a></li></ul>
+    </div>
+  </div>
+</footer>`;
+}
+
+function layout({ urlPath, title, description, body, jsonld = [], ogType = "website", image, noindex = false, identity = false }) {
+  const url = SITE + urlPath;
+  const ogImage = image && !image.endsWith(".svg") ? SITE + image : SITE + "/assets/og-default.png";
+  if (!noindex) sitemap.push(urlPath);
+  const ld = [orgLd, ...jsonld].map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n");
+  return `<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${url}">
+${noindex ? '<meta name="robots" content="noindex">' : ""}
+<meta property="og:type" content="${ogType}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${ogImage}">
+<meta property="og:site_name" content="${esc(S.companyName)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E2240">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/styles.css">
+${identity ? '<script src="https://identity.netlify.com/v1/netlify-identity-widget.js" defer></script>' : ""}
+${ld}
+</head>
+<body>
+${header(urlPath)}
+<main id="main">
+${body}
+</main>
+${footer()}
+<script src="/assets/site.js" defer></script>
+${identity ? `<script>window.addEventListener("load",function(){if(window.netlifyIdentity){netlifyIdentity.on("init",function(u){if(!u){netlifyIdentity.on("login",function(){document.location.href="/admin/";});}});}});</script>` : ""}
+</body>
+</html>`;
+}
+
+const crumbs = (items) => {
+  const html = `<nav class="crumbs" aria-label="Breadcrumb"><ol>${items
+    .map(([href, label], i) => (i < items.length - 1 ? `<li><a href="${href}">${esc(label)}</a></li>` : `<li aria-current="page">${esc(label)}</li>`))
+    .join("")}</ol></nav>`;
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map(([href, label], i) => ({ "@type": "ListItem", position: i + 1, name: label, item: SITE + href })),
+  };
+  return { html, ld };
+};
+
+const pageHead = (title, intro = "", crumbHtml = "") => `<section class="page-head">
+  <div class="wrap">${crumbHtml}<h1>${esc(title)}</h1>${intro ? `<p class="lead">${esc(intro)}</p>` : ""}</div>
+</section>`;
+
+const licencePanel = () => `<section class="licences" aria-labelledby="licences-h">
+  <div class="wrap licences-inner">
+    <h2 id="licences-h" class="licences-title">Regulated in Nigeria</h2>
+    <dl class="licence-list">${S.licences
+      .map(
+        (l) => `<div class="licence"><dt><abbr title="${esc(l.regulator)}">${esc(l.short)}</abbr> ${esc(l.type)}</dt><dd>${esc(l.number)}${
+          l.registerUrl ? ` <a href="${esc(l.registerUrl)}" rel="noopener">Check the register</a>` : ""
+        }</dd></div>`
+      )
+      .join("")}</dl>
+  </div>
+</section>`;
+
+const tombstone = (t) => `<article class="tombstone">
+  ${t.sample ? '<p class="sample">Sample entry, replace before launch</p>' : ""}
+  <p class="ts-issuer">${esc(t.issuer)}</p>
+  <p class="ts-instrument">${esc(t.instrument)}</p>
+  <p class="ts-size">${esc(t.size)}</p>
+  <p class="ts-role">${esc(t.role)}</p>
+  <p class="ts-year">${esc(t.year)}</p>
+</article>`;
+
+const insightItem = (a) => `<article class="insight">
+  <a class="insight-link" href="/insights/${a.slug}/">
+    <img src="${esc(a.image)}" alt="" width="1200" height="675" loading="lazy">
+    <span class="insight-topic">${esc(a.topic)}</span>
+    <h3>${esc(a.title)}</h3>
+  </a>
+  <p>${esc(a.summary)}</p>
+  <p class="insight-date"><time datetime="${a.date}">${fmtDate(a.date)}</time></p>
+</article>`;
+
+const leaderCard = (l, withBio = false) => `<article class="leader" id="${l.slug}">
+  <img class="leader-photo" src="${esc(l.photo)}" alt="Portrait of ${esc(l.name)}" width="600" height="720" loading="lazy">
+  <h3>${esc(l.name)}</h3>
+  <p class="leader-role">${esc(l.role)}</p>
+  ${withBio ? `<p>${esc(l.summary)}</p><details><summary>Full biography</summary>${md(l.bio)}</details>${l.linkedin ? `<p><a href="${esc(l.linkedin)}" rel="noopener">LinkedIn profile</a></p>` : ""}` : ""}
+</article>`;
+
+const closing = () => `<section class="closing">
+  <div class="wrap closing-inner">
+    <h2>${esc(home.closingTitle)}</h2>
+    <p>${esc(home.closingText)}</p>
+    <a class="btn btn-light" href="/contact/">Arrange a discussion</a>
+  </div>
+</section>`;
+
+// ---------------------------------------------------------------- pages
+function buildHome() {
+  const body = `<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>${esc(home.heroTitle)}</h1>
+      <p>${esc(home.heroText)}</p>
+      <div class="actions"><a class="btn btn-light" href="/contact/">Discuss your requirements</a><a class="btn btn-ghost" href="/services/">See our services</a></div>
+    </div>
+    <figure class="hero-figure"><img src="${esc(home.heroImage)}" alt="${esc(home.heroImageAlt)}" width="1200" height="1200" fetchpriority="high"></figure>
+  </div>
+</section>
+${licencePanel()}
+<section class="section">
+  <div class="wrap facts">${home.facts
+    .map((f) => `<div class="fact"><p class="fact-value">${esc(f.value)}</p><p>${esc(f.label)}</p></div>`)
+    .join("")}</div>
+</section>
+<section class="section section-tint">
+  <div class="wrap split">
+    <div class="split-head">
+      <h2>What we do</h2>
+      <p>Nine services across capital markets, treasury and advisory, each within our regulatory licences.</p>
+      <a class="text-link" href="/services/">All services</a>
+    </div>
+    <div class="groups">${GROUPS.map(
+      (g) => `<div class="group"><h3>${esc(g)}</h3><ul>${services
+        .filter((s) => s.group === g)
+        .map((s) => `<li><a href="/services/${s.slug}/">${esc(s.title)}</a><p>${esc(s.summary)}</p></li>`)
+        .join("")}</ul></div>`
+    ).join("")}</div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap split">
+    <div class="split-head"><h2>Who we work with</h2><p>Organisations that need capital, need to deploy it well, or both.</p></div>
+    <ul class="audience">${home.audiences.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
+  </div>
+</section>
+<section class="section section-tint">
+  <div class="wrap">
+    <div class="section-head"><h2>Selected transactions</h2><a class="text-link" href="/transactions/">All transactions</a></div>
+    <div class="tombstones">${transactions.slice(0, 3).map(tombstone).join("")}</div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Leadership</h2><a class="text-link" href="/about/leadership/">Meet the board</a></div>
+    <div class="leaders">${leaders.map((l) => leaderCard(l)).join("")}</div>
+  </div>
+</section>
+<section class="section section-tint">
+  <div class="wrap">
+    <div class="section-head"><h2>Insights</h2><a class="text-link" href="/insights/">All insights</a></div>
+    <div class="insights">${insights.slice(0, 3).map(insightItem).join("")}</div>
+  </div>
+</section>
+${closing()}`;
+  write("index.html", layout({ urlPath: "/", title: home.seoTitle, description: home.seoDescription, body, identity: true }));
+}
+
+function buildAbout() {
+  const c = crumbs([["/", "Home"], ["/about/", "About"]]);
+  const body = `${pageHead(about.title, about.intro, c.html)}
+<section class="section">
+  <div class="wrap about-grid">
+    <div class="prose">${md(about.body)}</div>
+    <figure class="leaf-figure"><img src="${esc(about.image)}" alt="${esc(about.imageAlt)}" width="1200" height="800" loading="lazy"></figure>
+  </div>
+</section>
+<section class="section section-tint">
+  <div class="wrap split">
+    <div class="split-head"><h2>How we work</h2><p>Four principles guide every engagement.</p></div>
+    <dl class="principles">${about.principles.map((p) => `<div><dt>${esc(p.title)}</dt><dd>${esc(p.text)}</dd></div>`).join("")}</dl>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap split">
+    <div class="split-head"><h2>Company facts</h2></div>
+    <dl class="facts-table">
+      <div><dt>Registered name</dt><dd>${esc(S.companyName)}</dd></div>
+      <div><dt>Incorporated</dt><dd>${esc(S.incorporated)}, under the Companies and Allied Matters Act</dd></div>
+      <div><dt>Company number</dt><dd>${esc(S.rcNumber)}</dd></div>
+      <div><dt>Head office</dt><dd>${S.addressLines.map(esc).join(", ")}</dd></div>
+      ${S.licences.map((l) => `<div><dt>${esc(l.type)}</dt><dd>${esc(l.regulator)}, ${esc(l.number)}</dd></div>`).join("")}
+    </dl>
+  </div>
+</section>
+<section class="section section-tint">
+  <div class="wrap">
+    <div class="section-head"><h2>Leadership</h2><a class="text-link" href="/about/leadership/">Full biographies</a></div>
+    <div class="leaders">${leaders.map((l) => leaderCard(l)).join("")}</div>
+  </div>
+</section>
+${closing()}`;
+  write("about/index.html", layout({ urlPath: "/about/", title: about.seoTitle, description: about.seoDescription, body, jsonld: [c.ld] }));
+}
+
+function buildLeadership() {
+  const c = crumbs([["/", "Home"], ["/about/", "About"], ["/about/leadership/", "Leadership"]]);
+  const people = leaders.map((l) => ({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: l.name,
+    jobTitle: l.role,
+    worksFor: { "@type": "Organization", name: S.companyName },
+  }));
+  const body = `${pageHead("Leadership", "The board brings together experience in bank treasury, credit, dealing and financial technology.", c.html)}
+<section class="section"><div class="wrap leaders leaders-full">${leaders.map((l) => leaderCard(l, true)).join("")}</div></section>
+${closing()}`;
+  write(
+    "about/leadership/index.html",
+    layout({
+      urlPath: "/about/leadership/",
+      title: "Leadership | Treasure Capital & Trusts",
+      description: "The directors of Treasure Capital & Trusts Limited: " + leaders.map((l) => `${l.name}, ${l.role}`).join("; ") + ".",
+      body,
+      jsonld: [c.ld, ...people],
+    })
+  );
+}
+
+function buildServices() {
+  const c = crumbs([["/", "Home"], ["/services/", "Services"]]);
+  const body = `${pageHead("Our services", "Financial and transaction services for organisations raising capital, managing funds or making investment decisions.", c.html)}
+${GROUPS.map(
+  (g, i) => `<section class="section${i % 2 ? " section-tint" : ""}">
+  <div class="wrap split">
+    <div class="split-head"><h2>${esc(g)}</h2></div>
+    <ul class="service-rows">${services
+      .filter((s) => s.group === g)
+      .map((s) => `<li><h3><a href="/services/${s.slug}/">${esc(s.title)}</a></h3><p>${esc(s.summary)}</p></li>`)
+      .join("")}</ul>
+  </div>
+</section>`
+).join("")}
+${licencePanel()}
+${closing()}`;
+  write(
+    "services/index.html",
+    layout({
+      urlPath: "/services/",
+      title: "Services | Treasure Capital & Trusts, Lagos",
+      description: "Issuing House, debt structuring, infrastructure financing, treasury, government securities, FX, Bureau de Change, advisory and training.",
+      body,
+      jsonld: [c.ld],
+    })
+  );
+
+  for (const s of services) {
+    const cs = crumbs([["/", "Home"], ["/services/", "Services"], [`/services/${s.slug}/`, s.title]]);
+    const related = services.filter((o) => o.group === s.group && o.slug !== s.slug);
+    const svcLd = {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: s.title,
+      description: s.summary,
+      provider: { "@type": "FinancialService", name: S.companyName, url: SITE + "/" },
+      areaServed: "NG",
+    };
+    const body = `${pageHead(s.title, s.summary, cs.html)}
+<section class="section">
+  <div class="wrap service-grid">
+    <div class="prose">
+      <p>${esc(s.intro)}</p>
+      <h2>What we do</h2>
+      <ul class="ticks">${s.whatWeDo.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      ${s.note ? `<p class="note">${esc(s.note)}</p>` : ""}
+    </div>
+    <aside class="service-aside">
+      <h2>Discuss this service</h2>
+      <p>Tell us what you are planning and we will arrange an initial discussion.</p>
+      <a class="btn" href="/contact/?service=${s.slug}">Send an enquiry</a>
+      <p class="aside-contact"><a href="tel:${S.phone.replace(/\s/g, "")}">${esc(S.phone)}</a></p>
+      ${related.length ? `<h3>Related services</h3><ul>${related.map((r) => `<li><a href="/services/${r.slug}/">${esc(r.title)}</a></li>`).join("")}</ul>` : ""}
+    </aside>
+  </div>
+</section>
+<section class="section section-tint">
+  <div class="wrap split">
+    <div class="split-head"><h2>How an engagement runs</h2></div>
+    <ol class="steps">${S.engagementSteps.map((st) => `<li><h3>${esc(st.title)}</h3><p>${esc(st.text)}</p></li>`).join("")}</ol>
+  </div>
+</section>
+${closing()}`;
+    write(`services/${s.slug}/index.html`, layout({ urlPath: `/services/${s.slug}/`, title: s.seoTitle, description: s.seoDescription, body, jsonld: [cs.ld, svcLd] }));
+  }
+}
+
+function buildTransactions() {
+  const c = crumbs([["/", "Home"], ["/transactions/", "Transactions"]]);
+  const cats = [...new Set(transactions.map((t) => t.category))];
+  const body = `${pageHead("Transactions", "A selection of mandates we have advised on or managed. Some clients are described rather than named, at their request.", c.html)}
+<section class="section">
+  <div class="wrap">
+    <div class="filters" role="group" aria-label="Filter transactions">
+      <button type="button" class="filter" aria-pressed="true" data-filter="all">All</button>
+      ${cats.map((k) => `<button type="button" class="filter" aria-pressed="false" data-filter="${esc(k)}">${esc(k)}</button>`).join("")}
+    </div>
+    <div class="tombstones">${transactions.map((t) => tombstone(t).replace("<article", `<article data-category="${esc(t.category)}"`)).join("")}</div>
+  </div>
+</section>
+${closing()}`;
+  write(
+    "transactions/index.html",
+    layout({
+      urlPath: "/transactions/",
+      title: "Transactions | Treasure Capital & Trusts",
+      description: "Bond offers, restructurings, infrastructure financings and advisory mandates handled by Treasure Capital & Trusts Limited.",
+      body,
+      jsonld: [c.ld],
+    })
+  );
+}
+
+function buildInsights() {
+  const c = crumbs([["/", "Home"], ["/insights/", "Insights"]]);
+  const topics = [...new Set(insights.map((i) => i.topic))];
+  const body = `${pageHead("Insights", "Commentary on Nigerian capital markets, corporate finance, investment markets, regulation and the economy, and what developments mean for decision makers.", c.html)}
+<section class="section">
+  <div class="wrap">
+    <div class="filters" role="group" aria-label="Filter by topic">
+      <button type="button" class="filter" aria-pressed="true" data-filter="all">All topics</button>
+      ${topics.map((k) => `<button type="button" class="filter" aria-pressed="false" data-filter="${esc(k)}">${esc(k)}</button>`).join("")}
+    </div>
+    <div class="insights">${insights.map((a) => insightItem(a).replace("<article", `<article data-category="${esc(a.topic)}"`)).join("")}</div>
+  </div>
+</section>
+<section class="section section-tint">
+  <div class="wrap subscribe">
+    <div><h2>Get Insights by email</h2><p>One email when we publish. No other marketing.</p></div>
+    <form name="insights-signup" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="bot-field" class="subscribe-form">
+      <input type="hidden" name="form-name" value="insights-signup">
+      <p class="hp"><label>Leave blank <input name="bot-field"></label></p>
+      <label for="sub-email">Email address</label>
+      <div class="inline-field"><input id="sub-email" type="email" name="email" autocomplete="email" required><button class="btn" type="submit">Subscribe</button></div>
+    </form>
+  </div>
+</section>`;
+  write(
+    "insights/index.html",
+    layout({
+      urlPath: "/insights/",
+      title: "Insights | Treasure Capital & Trusts",
+      description: "Analysis of Nigerian capital markets, corporate finance, investment markets, regulation and the economy.",
+      body,
+      jsonld: [c.ld],
+    })
+  );
+
+  for (const a of insights) {
+    const ca = crumbs([["/", "Home"], ["/insights/", "Insights"], [`/insights/${a.slug}/`, a.title]]);
+    const art = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: a.title,
+      description: a.summary,
+      datePublished: a.date,
+      author: { "@type": "Organization", name: a.author },
+      publisher: { "@type": "Organization", name: S.companyName, logo: { "@type": "ImageObject", url: SITE + "/assets/mark.svg" } },
+      mainEntityOfPage: SITE + `/insights/${a.slug}/`,
+    };
+    const more = insights.filter((o) => o.slug !== a.slug).slice(0, 2);
+    const body = `<article class="article">
+  <header class="page-head">
+    <div class="wrap narrow">${ca.html}
+      <p class="article-topic">${esc(a.topic)}</p>
+      <h1>${esc(a.title)}</h1>
+      <p class="lead">${esc(a.summary)}</p>
+      <p class="byline">${esc(a.author)}, <time datetime="${a.date}">${fmtDate(a.date)}</time>. ${a.readingMinutes || 3} minute read.</p>
+    </div>
+  </header>
+  <div class="wrap narrow"><img class="article-image" src="${esc(a.image)}" alt="" width="1200" height="675"></div>
+  <div class="wrap narrow prose article-body">${md(a.body)}</div>
+</article>
+${more.length ? `<section class="section section-tint"><div class="wrap"><div class="section-head"><h2>More insights</h2></div><div class="insights">${more.map(insightItem).join("")}</div></div></section>` : ""}
+${closing()}`;
+    write(`insights/${a.slug}/index.html`, layout({ urlPath: `/insights/${a.slug}/`, title: `${a.title} | Treasure Capital Insights`, description: a.summary, body, jsonld: [ca.ld, art], ogType: "article", image: a.image }));
+  }
+}
+
+function buildContact() {
+  const c = crumbs([["/", "Home"], ["/contact/", "Contact"]]);
+  const body = `${pageHead("Let's discuss your requirements", "Whether you are considering a capital raise, evaluating a transaction or need support with an investment matter, tell us about it and we will arrange an initial discussion.", c.html)}
+<section class="section">
+  <div class="wrap contact-grid">
+    <form class="enquiry" name="enquiry" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="enquiry">
+      <p class="hp"><label>Leave blank <input name="bot-field"></label></p>
+      <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="f-org">Organisation</label><input id="f-org" name="organisation" autocomplete="organization" required></div>
+      <div class="field-row">
+        <div class="field"><label for="f-email">Email address</label><input id="f-email" type="email" name="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-phone">Telephone <span class="opt">(optional)</span></label><input id="f-phone" type="tel" name="phone" autocomplete="tel"></div>
+      </div>
+      <div class="field"><label for="f-area">Area of interest</label>
+        <select id="f-area" name="area" required>
+          <option value="">Choose one</option>
+          ${services.map((s) => `<option value="${esc(s.title)}" data-slug="${s.slug}">${esc(s.title)}</option>`).join("")}
+          <option value="Other">Something else</option>
+        </select></div>
+      <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="6" required></textarea></div>
+      <div class="field check"><input id="f-consent" type="checkbox" name="consent" value="yes" required><label for="f-consent">I agree that Treasure Capital may use these details to respond, as described in the <a href="/privacy/">privacy notice</a>.</label></div>
+      <button class="btn" type="submit">Send enquiry</button>
+    </form>
+    <aside class="contact-details">
+      <h2>Head office</h2>
+      <address>${S.addressLines.map(esc).join("<br>")}</address>
+      <p><a href="${esc(S.mapUrl)}" rel="noopener">Open in Google Maps</a></p>
+      <h2>Telephone</h2><p><a href="tel:${S.phone.replace(/\s/g, "")}">${esc(S.phone)}</a></p>
+      <h2>Email</h2><p><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></p>
+      <h2>Office hours</h2><p>${esc(S.officeHours)}</p>
+    </aside>
+  </div>
+</section>`;
+  write("contact/index.html", layout({ urlPath: "/contact/", title: "Contact Treasure Capital & Trusts | Lagos", description: `Arrange a discussion with Treasure Capital & Trusts. ${S.addressLines.join(", ")}. ${S.phone}.`, body, jsonld: [c.ld] }));
+
+  const thanks = `${pageHead("Thank you, we have your message", "We will review it and contact you within two working days to discuss next steps.")}
+<section class="section"><div class="wrap"><a class="btn" href="/">Back to the home page</a></div></section>`;
+  write("contact/thanks/index.html", layout({ urlPath: "/contact/thanks/", title: "Message received | Treasure Capital & Trusts", description: "Thank you for your enquiry.", body: thanks, noindex: true }));
+}
+
+function buildSimple(name, urlPath) {
+  const p = page(name);
+  const c = crumbs([["/", "Home"], [urlPath, p.title]]);
+  const body = `${pageHead(p.title, "", c.html)}
+<section class="section"><div class="wrap narrow prose">${p.draftNote ? `<p class="draft-note">${esc(p.draftNote)}</p>` : ""}${md(p.body)}</div></section>`;
+  write(urlPath.slice(1) + "index.html", layout({ urlPath, title: p.seoTitle, description: p.seoDescription, body, jsonld: [c.ld], noindex: Boolean(p.draftNote) }));
+}
+
+function build404() {
+  const body = `${pageHead("Page not found", "The page you asked for is not on this site. It may have moved when we rebuilt the site.")}
+<section class="section"><div class="wrap"><p><a class="btn" href="/">Go to the home page</a> <a class="btn btn-outline" href="/contact/">Contact us</a></p></div></section>`;
+  write("404.html", layout({ urlPath: "/404.html", title: "Page not found | Treasure Capital & Trusts", description: "Page not found.", body, noindex: true }));
+}
+
+// ---------------------------------------------------------------- run
+fs.rmSync(OUT, { recursive: true, force: true });
+copyDir(path.join(ROOT, "src", "assets"), path.join(OUT, "assets"));
+copyDir(path.join(ROOT, "admin"), path.join(OUT, "admin"));
+for (const f of ["_redirects", "_headers"]) if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
+
+buildHome();
+buildAbout();
+buildLeadership();
+buildServices();
+buildTransactions();
+buildInsights();
+buildContact();
+buildSimple("careers", "/careers/");
+buildSimple("privacy", "/privacy/");
+buildSimple("disclaimer", "/disclaimer/");
+build404();
+
+const today = new Date().toISOString().slice(0, 10);
+write(
+  "sitemap.xml",
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap
+    .map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>`)
+    .join("\n")}\n</urlset>\n`
+);
+write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+
+const samples = transactions.filter((t) => t.sample).length;
+console.log(`Built ${sitemap.length} indexable pages to dist/.`);
+if (samples) console.warn(`Warning: ${samples} sample transaction(s) still on the site. Replace them before launch.`);

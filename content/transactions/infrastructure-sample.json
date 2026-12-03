@@ -1,0 +1,10 @@
+{
+  "issuer": "Housing developer",
+  "instrument": "Project finance facility",
+  "category": "Infrastructure",
+  "size": "₦[amount]",
+  "year": "[Year]",
+  "role": "Financial adviser",
+  "order": 5,
+  "sample": true
+}
