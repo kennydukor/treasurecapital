@@ -9,5 +9,10 @@
 </head>
 <body>
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script>
+    // Show previews in the site's own fonts and colours
+    CMS.registerPreviewStyle("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&display=swap");
+    CMS.registerPreviewStyle("/assets/styles.css");
+  </script>
 </body>
 </html>
