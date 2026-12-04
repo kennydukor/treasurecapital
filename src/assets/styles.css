@@ -349,5 +349,97 @@ input:focus, select:focus, textarea:focus { border-color: var(--blue); outline: 
 @media (max-width: 880px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-grid > div:first-child { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }
 
-@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
 @media print { .site-header, .site-footer, .closing, .service-aside { display: none; } }
+
+/* =========================================================================
+   Interaction and motion
+   Motion answers what the visitor does (hover, focus, open). The only
+   unprompted motion is one short entrance for the home hero.
+   ========================================================================= */
+:root { --ease: cubic-bezier(0.2, 0.7, 0.2, 1); --quick: 180ms; --calm: 420ms; }
+
+a, .btn, .filter, summary, input, select, textarea {
+  transition: color var(--quick) var(--ease), background-color var(--quick) var(--ease),
+              border-color var(--quick) var(--ease), box-shadow var(--quick) var(--ease),
+              text-decoration-color var(--quick) var(--ease), transform var(--quick) var(--ease);
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px -8px rgba(7, 28, 49, 0.45); }
+.btn:active { transform: translateY(0); box-shadow: none; }
+.btn-ghost:hover { border-color: #fff; }
+.filter:hover { border-color: var(--navy); }
+
+/* Nav: underline draws in from the left */
+@media (min-width: 881px) {
+  .site-nav a:not(.btn) { position: relative; border-bottom: 0; }
+  .site-nav a:not(.btn)::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--navy);
+    transform: scaleX(0); transform-origin: left; transition: transform 240ms var(--ease);
+  }
+  .site-nav a:not(.btn):hover::after, .site-nav a[aria-current="page"]:not(.btn)::after { transform: scaleX(1); }
+}
+
+/* Text links: underline thickens */
+.text-link { transition: border-color var(--quick) var(--ease), color var(--quick) var(--ease); }
+.text-link:hover { color: var(--navy); border-bottom-width: 2px; }
+
+/* Service rows: whole row is the target; title slides, a rule draws in */
+.group li, .service-rows li { position: relative; }
+.group li a::after, .service-rows h3 a::after { content: ""; position: absolute; inset: 0; }
+.group li::before, .service-rows li::before {
+  content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 100%;
+  background: var(--navy); transform: scaleX(0); transform-origin: left; transition: transform 320ms var(--ease);
+}
+.group li a, .service-rows h3 a { display: inline-block; transition: transform 240ms var(--ease); }
+.group li:hover::before, .service-rows li:hover::before,
+.group li:focus-within::before, .service-rows li:focus-within::before { transform: scaleX(1); }
+.group li:hover a, .service-rows li:hover h3 a { transform: translateX(6px); text-decoration: none; }
+.group li:hover p, .service-rows li:hover p { color: var(--ink); }
+.group li p, .service-rows li p { transition: color var(--quick) var(--ease); }
+
+/* Insight cards: photo eases in, title underlines */
+.insight-media { display: block; overflow: hidden; border-radius: var(--leaf-sm); margin-bottom: 16px; }
+.insight-media img { margin: 0; border-radius: 0; transition: transform 600ms var(--ease); }
+.insight-link:hover .insight-media img, .insight-link:focus-visible .insight-media img { transform: scale(1.045); }
+.insight-link h3 { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: text-decoration-color var(--quick) var(--ease); }
+.insight-link:hover h3 { text-decoration-color: currentColor; }
+@media (max-width: 640px) { .insight-media { display: none; } }
+
+/* Leader cards (home and About): link to the full biography */
+.leader-media { display: block; overflow: hidden; border-radius: var(--leaf-md); margin-bottom: 20px; }
+.leader-media .leader-photo { margin: 0; border-radius: 0; transition: transform 600ms var(--ease); }
+.leader-link { position: relative; }
+.leader-link h3 a { color: inherit; text-decoration: none; }
+.leader-link h3 a::after { content: ""; position: absolute; inset: 0; }
+.leader-link:hover .leader-photo { transform: scale(1.035); }
+.leader-link:hover h3 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+@media (max-width: 640px) {
+  .leader-media { width: 88px; margin: 0; grid-row: span 2; border-radius: var(--leaf-sm); }
+  .leader-media .leader-photo { width: 88px; }
+}
+
+/* Mobile menu: slides down over a dimmed page */
+@media (max-width: 880px) {
+  .site-nav { display: block; visibility: hidden; opacity: 0; transform: translateY(-8px);
+    transition: opacity 220ms var(--ease), transform 220ms var(--ease), visibility 0s linear 220ms; }
+  .site-nav.open { visibility: visible; opacity: 1; transform: none; transition: opacity 220ms var(--ease), transform 220ms var(--ease); }
+  .nav-backdrop { position: fixed; inset: 76px 0 0; background: rgba(7, 28, 49, 0.45); z-index: -1; }
+  body.menu-open { overflow: hidden; }
+}
+
+/* Forms: show problems after the visitor has interacted */
+input:user-invalid, select:user-invalid, textarea:user-invalid { border-color: #b42318; }
+.field-error { display: block; margin-top: 6px; color: #b42318; font-size: 0.92rem; }
+
+/* Home hero: one short entrance on load */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.hero-intro h1 .line, .hero-intro .hero-copy > p, .hero-intro .actions { animation: rise 700ms var(--ease) both; }
+.hero-intro h1 .line:nth-child(2) { animation-delay: 90ms; }
+.hero-intro .hero-copy > p { animation-delay: 180ms; }
+.hero-intro .actions { animation-delay: 270ms; }
+.hero-intro .hero-figure img { animation: fade 1100ms var(--ease) 120ms both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

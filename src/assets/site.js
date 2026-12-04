@@ -3,11 +3,19 @@
   // Mobile menu
   var toggle = document.querySelector(".menu-toggle");
   var nav = document.getElementById("site-nav");
+  var backdrop = document.querySelector(".nav-backdrop");
+  function setMenu(open) {
+    nav.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
+    if (backdrop) backdrop.hidden = !open;
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.textContent = open ? "Close" : "Menu";
+  }
   if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.textContent = open ? "Close" : "Menu";
+    toggle.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
+    if (backdrop) backdrop.addEventListener("click", function () { setMenu(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); toggle.focus(); }
     });
   }
 
@@ -21,6 +29,23 @@
         item.hidden = value !== "all" && item.getAttribute("data-category") !== value;
       });
     });
+  });
+
+  // Plain-language error messages under form fields
+  var messages = { name: "Enter your name", organisation: "Enter your organisation",
+    email: "Enter an email address, like name@company.com", area: "Choose an area of interest",
+    message: "Tell us briefly what you need", consent: "Tick the box so we can reply to you" };
+  document.querySelectorAll("form .field input, form .field select, form .field textarea").forEach(function (el) {
+    function clear() { var e = el.parentNode.querySelector(".field-error"); if (e) e.remove(); el.removeAttribute("aria-invalid"); }
+    el.addEventListener("invalid", function (ev) {
+      ev.preventDefault(); clear();
+      var msg = document.createElement("span"); msg.className = "field-error"; msg.id = el.id + "-error";
+      msg.textContent = messages[el.name] || el.validationMessage;
+      el.parentNode.appendChild(msg); el.setAttribute("aria-invalid", "true"); el.setAttribute("aria-describedby", msg.id);
+      var first = el.form.querySelector("[aria-invalid=true]"); if (first === el) el.focus();
+    });
+    el.addEventListener("input", function () { if (el.checkValidity()) clear(); });
+    el.addEventListener("change", function () { if (el.checkValidity()) clear(); });
   });
 
   // Pre-select the service when arriving from a service page

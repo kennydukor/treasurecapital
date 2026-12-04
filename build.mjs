@@ -92,6 +92,7 @@ function header(active) {
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="${esc(S.companyName)}, home">${markSvg}<span class="brand-name">Treasure Capital <span class="amp">&amp;</span> Trusts</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <div class="nav-backdrop" hidden></div>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <ul>${links}<li><a class="btn btn-small" href="/contact/"${active.startsWith("/contact/") ? ' aria-current="page"' : ""}>Contact us</a></li></ul>
     </nav>
@@ -211,7 +212,7 @@ const tombstone = (t) => `<article class="tombstone">
 
 const insightItem = (a) => `<article class="insight">
   <a class="insight-link" href="/insights/${a.slug}/">
-    <img src="${esc(a.image)}" alt="" width="1200" height="675" loading="lazy">
+    <span class="insight-media"><img src="${esc(a.image)}" alt="" width="1200" height="675" loading="lazy"></span>
     <span class="insight-topic">${esc(a.topic)}</span>
     <h3>${esc(a.title)}</h3>
   </a>
@@ -219,9 +220,9 @@ const insightItem = (a) => `<article class="insight">
   <p class="insight-date"><time datetime="${a.date}">${fmtDate(a.date)}</time></p>
 </article>`;
 
-const leaderCard = (l, withBio = false) => `<article class="leader" id="${l.slug}">
-  <img class="leader-photo" src="${esc(l.photo)}" alt="Portrait of ${esc(l.name)}" width="600" height="720" loading="lazy">
-  <h3>${esc(l.name)}</h3>
+const leaderCard = (l, withBio = false) => `<article class="leader${withBio ? "" : " leader-link"}" id="${l.slug}">
+  <span class="leader-media"><img class="leader-photo" src="${esc(l.photo)}" alt="Portrait of ${esc(l.name)}" width="600" height="720" loading="lazy"></span>
+  <h3>${withBio ? esc(l.name) : `<a href="/about/leadership/#${l.slug}">${esc(l.name)}</a>`}</h3>
   <p class="leader-role">${esc(l.role)}</p>
   ${withBio ? `<p>${esc(l.summary)}</p><details><summary>Full biography</summary>${md(l.bio)}</details>${l.linkedin ? `<p><a href="${esc(l.linkedin)}" rel="noopener">LinkedIn profile</a></p>` : ""}` : ""}
 </article>`;
@@ -236,7 +237,7 @@ const closing = () => `<section class="closing">
 
 // ---------------------------------------------------------------- pages
 function buildHome() {
-  const body = `<section class="hero">
+  const body = `<section class="hero hero-intro">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <h1>${home.heroTitle.split(/(?<=\.)\s+/).map((t) => `<span class="line">${esc(t)}</span>`).join(" ")}</h1>
