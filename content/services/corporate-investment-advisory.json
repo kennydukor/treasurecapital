@@ -1,17 +1,30 @@
 {
   "slug": "corporate-investment-advisory",
-  "order": 4,
-  "group": "Investment advisory",
+  "order": 3,
+  "group": "Corporate Investment Adviser",
   "title": "Corporate investment advisory",
-  "summary": "We advise businesses and institutions on investment decisions, within the scope of our SEC registration.",
-  "intro": "Businesses and institutions often need independent input before an investment decision. As an SEC-registered Corporate Investment Adviser, we help clients evaluate the financial and investment questions in front of them.",
+  "summary": "We advise businesses and institutions on investment decisions and on planning the use of their financial resources.",
+  "intro": "Businesses and institutions often need independent input before an investment decision, and a clear plan for how their funds are deployed. As an SEC-registered Corporate Investment Adviser, we help clients weigh liquidity needs, investment objectives, risk and expected returns, within the mandate agreed with each client.",
   "whatWeDo": [
-    "Review the client's objectives, financial position and risk appetite",
+    "Review objectives, financial position and risk appetite",
+    "Map liquidity needs against investment objectives",
     "Evaluate specific investment proposals and opportunities",
-    "Analyse expected returns against the risks involved",
+    "Set out how financial resources should be allocated and reviewed",
     "Give written recommendations to management or the board"
   ],
-  "note": "Advice reflects each client's objectives, circumstances and risk considerations, and the applicable regulations.",
-  "seoTitle": "Corporate investment advisory | Treasure Capital, Lagos",
-  "seoDescription": "We advise businesses and institutions on investment decisions, within the scope of our SEC registration."
+  "whoFor": [
+    "Pension funds, insurers and other institutional investors",
+    "Corporates with funds to deploy",
+    "Banks and other financial institutions"
+  ],
+  "mandates": [
+    "Investment policy reviews",
+    "Evaluation of specific investment proposals",
+    "Liquidity and investment planning",
+    "Board briefings on investment decisions"
+  ],
+  "mandatesDraft": true,
+  "note": "Advice reflects each client's objectives, circumstances and risk considerations, and the applicable regulations. We advise; we do not hold or manage client funds.",
+  "seoTitle": "Corporate investment advisory | Treasure Capital",
+  "seoDescription": "We advise businesses and institutions on investment decisions and on planning the use of their financial resources."
 }

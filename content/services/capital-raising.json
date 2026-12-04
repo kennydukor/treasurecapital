@@ -1,10 +1,10 @@
 {
   "slug": "capital-raising",
   "order": 1,
-  "group": "Capital raising and transactions",
+  "group": "Issuing House",
   "title": "Capital raising and Issuing House services",
-  "summary": "We help companies and institutions raise capital through the right capital market structure, as an SEC-registered Issuing House.",
-  "intro": "Companies need capital at different stages: to expand, to finance projects, to refinance existing obligations or to strengthen their capital base. We work with organisations raising capital through the capital market, from the first assessment of the funding need to the completion of the offer.",
+  "summary": "We help companies, governments and institutions raise capital through the capital market, as an SEC-registered Issuing House.",
+  "intro": "Organisations need capital at different stages: to expand, to finance projects, to refinance existing obligations or to strengthen their capital base. As an SEC-registered Issuing House, we work with issuers from the first assessment of the funding need to the completion of the offer.",
   "whatWeDo": [
     "Assess the funding requirement and the proposed capital structure",
     "Compare the capital raising options available",
@@ -13,7 +13,20 @@
     "Support the execution and administration of the offer",
     "Work with professional advisers, regulators and market institutions"
   ],
+  "whoFor": [
+    "Corporates and privately owned businesses",
+    "Federal, state and local government institutions",
+    "Organisations seeking capital"
+  ],
+  "mandates": [
+    "Corporate bond issues",
+    "State and local government bonds",
+    "Commercial paper",
+    "Rights issues and offers for subscription",
+    "Private placements"
+  ],
+  "mandatesDraft": true,
   "note": "The right structure depends on the funding requirement, the issuer's financial position and the applicable regulations.",
   "seoTitle": "Capital raising and Issuing House services | Treasure Capital",
-  "seoDescription": "We help companies and institutions raise capital through the right capital market structure, as an SEC-registered Issuing House."
+  "seoDescription": "We help companies, governments and institutions raise capital through the capital market, as an SEC-registered Issuing House."
 }

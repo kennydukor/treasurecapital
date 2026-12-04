@@ -1,17 +1,31 @@
 {
   "slug": "corporate-finance",
-  "order": 3,
-  "group": "Capital raising and transactions",
-  "title": "Corporate finance advisory",
-  "summary": "We advise management and boards on capital structure, funding and the financial impact of proposed transactions.",
-  "intro": "Decisions about a company's capital structure, funding and operations need proper financial analysis. We help management teams and boards understand their options and the financial consequences of each.",
+  "order": 2,
+  "group": "Corporate Investment Adviser",
+  "title": "Corporate finance and transaction advisory",
+  "summary": "We advise management and boards on funding, capital structure and how to structure transactions that work.",
+  "intro": "Decisions about a company's capital structure and funding need proper financial analysis, and a transaction is only as sound as the structure supporting it. We help management teams and boards understand their options, the financial consequences of each, and the structure that holds a transaction together.",
   "whatWeDo": [
     "Assess financial requirements and the current capital structure",
     "Evaluate funding alternatives, including debt and equity",
-    "Analyse the financial implications of proposed transactions",
-    "Present options and recommendations to boards and committees"
+    "Clarify the commercial objective of a proposed transaction",
+    "Set out and compare possible transaction structures",
+    "Identify the financial and execution issues to resolve",
+    "Work with lawyers, accountants and other transaction parties"
   ],
+  "whoFor": [
+    "Corporates and privately owned businesses",
+    "Banks and other financial institutions",
+    "Federal, state and local government institutions"
+  ],
+  "mandates": [
+    "Funding and capital structure reviews",
+    "Refinancing and debt restructuring advice",
+    "Structuring of acquisitions, joint ventures and project funding",
+    "Financial evaluation of proposed transactions"
+  ],
+  "mandatesDraft": true,
   "note": "",
-  "seoTitle": "Corporate finance advisory | Treasure Capital, Lagos",
-  "seoDescription": "We advise management and boards on capital structure, funding and the financial impact of proposed transactions."
+  "seoTitle": "Corporate finance and transaction advisory | Treasure Capital",
+  "seoDescription": "We advise management and boards on funding, capital structure and how to structure transactions that work."
 }

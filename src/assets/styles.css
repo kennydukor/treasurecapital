@@ -282,6 +282,10 @@ details[open] summary { margin-bottom: 12px; }
 .steps h3 { margin: 0 0 4px; font-size: 1.25rem; }
 .steps p { margin: 0; color: var(--slate); }
 
+.who, .mandates { list-style: none; padding: 0 !important; display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+.who li, .mandates li { padding: 10px 0; border-top: 1px solid var(--line); margin: 0; }
+@media (max-width: 600px) { .who, .mandates { grid-template-columns: 1fr; } }
+
 /* ---------- forms */
 .contact-grid { display: grid; grid-template-columns: 7fr 4fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
 .contact-details h2 { font-size: 1.05rem; font-family: var(--sans); font-weight: 600; color: var(--slate); margin: 24px 0 4px; }

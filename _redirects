@@ -23,7 +23,7 @@
 
 # Service pages from the first draft that are outside the SEC scope
 /services/issuing-house/             /services/capital-raising/   301
-/services/debt-structuring/          /services/transaction-structuring/  301
+/services/debt-structuring/          /services/corporate-finance/  301
 /services/investment-advisory/       /services/corporate-investment-advisory/  301
 /services/infrastructure-financing/  /services/  301
 /services/treasury-management/       /services/  301
@@ -31,3 +31,7 @@
 /services/commodities-and-currency/  /services/  301
 /services/bureau-de-change/          /services/  301
 /services/training-and-consulting/   /services/  301
+
+# Merged in the three-service structure
+/services/transaction-structuring/   /services/corporate-finance/  301
+/services/financial-resource-management/  /services/corporate-investment-advisory/  301

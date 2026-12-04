@@ -255,11 +255,11 @@ ${licencePanel()}
   <div class="wrap split">
     <div class="split-head">
       <h2>What we do</h2>
-      <p>Capital raising, transaction and investment advisory services, within the scope of our SEC registration.</p>
+      <p>Three services, each under one of our two SEC registrations: Issuing House and Corporate Investment Adviser.</p>
       <a class="text-link" href="/services/">All services</a>
     </div>
     <div class="groups">${GROUPS.map(
-      (g) => `<div class="group"><h3>${esc(g)}</h3><ul>${services
+      (g) => `<div class="group"><h3>Under our ${esc(g)} registration</h3><ul>${services
         .filter((s) => s.group === g)
         .map((s) => `<li><a href="/services/${s.slug}/">${esc(s.title)}</a><p>${esc(s.summary)}</p></li>`)
         .join("")}</ul></div>`
@@ -361,7 +361,7 @@ function buildServices() {
 ${GROUPS.map(
   (g, i) => `<section class="section${i % 2 ? " section-tint" : ""}">
   <div class="wrap split">
-    <div class="split-head"><h2>${esc(g)}</h2></div>
+    <div class="split-head"><h2>${esc(g)}</h2><p>Services under our SEC registration as ${g === "Issuing House" ? "an" : "a"} ${esc(g)}.</p></div>
     <ul class="service-rows">${services
       .filter((s) => s.group === g)
       .map((s) => `<li><h3><a href="/services/${s.slug}/">${esc(s.title)}</a></h3><p>${esc(s.summary)}</p></li>`)
@@ -376,7 +376,7 @@ ${closing()}`;
     layout({
       urlPath: "/services/",
       title: "Services | Treasure Capital & Trusts, Lagos",
-      description: "Capital raising and Issuing House services, transaction structuring, corporate finance, corporate investment advisory and financial resource management.",
+      description: "Capital raising and Issuing House services, corporate finance and transaction advisory, and corporate investment advisory, from an SEC-registered firm in Lagos.",
       body,
       jsonld: [c.ld],
     })
@@ -401,6 +401,8 @@ ${closing()}`;
       <h2>What we do</h2>
       <ul class="ticks">${s.whatWeDo.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       ${s.note ? `<p class="note">${esc(s.note)}</p>` : ""}
+      ${s.whoFor?.length ? `<h2>Who it is for</h2><ul class="who">${s.whoFor.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      ${s.mandates?.length ? `<h2>Typical mandates</h2>${s.mandatesDraft ? '<p class="draft-note">Draft list: confirm these mandate types before launch.</p>' : ""}<ul class="mandates">${s.mandates.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
     </div>
     <aside class="service-aside">
       <h2>Discuss this service</h2>
@@ -597,5 +599,7 @@ write(
 write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 const samples = transactions.filter((t) => t.sample).length;
+const draftMandates = services.filter((s) => s.mandatesDraft).length;
+if (draftMandates) console.warn(`Warning: ${draftMandates} service page(s) show a draft list of typical mandates. Confirm them before launch.`);
 console.log(`Built ${sitemap.length} indexable pages to dist/.`);
 if (samples) console.warn(`Warning: ${samples} sample transaction(s) still on the site. Replace them before launch.`);
