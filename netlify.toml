@@ -13,8 +13,10 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
 
+# Images rarely change; CSS and JS carry a version in their URL, so browsers
+# fetch the new file as soon as it changes.
 [[headers]]
-  for = "/assets/*"
+  for = "/assets/uploads/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
 

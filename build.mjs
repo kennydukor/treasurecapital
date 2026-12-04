@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "marked";
+import crypto from "node:crypto";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(ROOT, "dist");
@@ -50,6 +51,8 @@ const transactions = readDir("transactions").filter((t) => SHOW_DRAFTS || !t.sam
 const insights = readDir("insights").filter((i) => !i.draft).sort((a, b) => b.date.localeCompare(a.date));
 const GROUPS = [...new Set(services.map((s) => s.group))];
 const SITE = S.siteUrl.replace(/\/$/, "");
+const ver = (f) => crypto.createHash("md5").update(fs.readFileSync(path.join(ROOT, "src", "assets", f))).digest("hex").slice(0, 8);
+const CSS_V = ver("styles.css"), JS_V = ver("site.js");
 const YEAR = new Date().getFullYear();
 const sitemap = [];
 
@@ -156,7 +159,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ""}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/styles.css?v=${CSS_V}">
 ${identity ? '<script src="https://identity.netlify.com/v1/netlify-identity-widget.js" defer></script>' : ""}
 ${ld}
 </head>
@@ -166,7 +169,7 @@ ${header(urlPath)}
 ${body}
 </main>
 ${footer()}
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=${JS_V}" defer></script>
 ${identity ? `<script>window.addEventListener("load",function(){if(window.netlifyIdentity){netlifyIdentity.on("init",function(u){if(!u){netlifyIdentity.on("login",function(){document.location.href="/admin/";});}});}});</script>` : ""}
 </body>
 </html>`;
@@ -201,6 +204,14 @@ const licencePanel = () => `<section class="licences" aria-labelledby="licences-
   </div>
 </section>`;
 
+const chevron = `<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const serviceCard = (s) => `<a class="svc-card" href="/services/${s.slug}/">
+  <span class="svc-reg">SEC: ${esc(s.group)}</span>
+  <h3>${esc(s.title)}</h3>
+  <p>${esc(s.summary)}</p>
+  <span class="svc-cta">View service ${chevron}</span>
+</a>`;
+
 const tombstone = (t) => `<article class="tombstone">
   ${t.sample ? '<p class="sample">Sample entry, replace before launch</p>' : ""}
   <p class="ts-issuer">${esc(t.issuer)}</p>
@@ -212,7 +223,7 @@ const tombstone = (t) => `<article class="tombstone">
 
 const insightItem = (a) => `<article class="insight">
   <a class="insight-link" href="/insights/${a.slug}/">
-    <span class="insight-media"><img src="${esc(a.image)}" alt="" width="1200" height="675" loading="lazy"></span>
+    <span class="insight-media"><img src="${esc(a.image)}" alt="" width="1200" height="675" loading="lazy"><span class="overlay" aria-hidden="true">Read article ${chevron}</span></span>
     <span class="insight-topic">${esc(a.topic)}</span>
     <h3>${esc(a.title)}</h3>
   </a>
@@ -221,7 +232,7 @@ const insightItem = (a) => `<article class="insight">
 </article>`;
 
 const leaderCard = (l, withBio = false) => `<article class="leader${withBio ? "" : " leader-link"}" id="${l.slug}">
-  <span class="leader-media"><img class="leader-photo" src="${esc(l.photo)}" alt="Portrait of ${esc(l.name)}" width="600" height="720" loading="lazy"></span>
+  <span class="leader-media"><img class="leader-photo" src="${esc(l.photo)}" alt="Portrait of ${esc(l.name)}" width="600" height="720" loading="lazy">${withBio ? "" : `<span class="overlay" aria-hidden="true">Read biography ${chevron}</span>`}</span>
   <h3>${withBio ? esc(l.name) : `<a href="/about/leadership/#${l.slug}">${esc(l.name)}</a>`}</h3>
   <p class="leader-role">${esc(l.role)}</p>
   ${withBio ? `<p>${esc(l.summary)}</p><details><summary>Full biography</summary>${md(l.bio)}</details>${l.linkedin ? `<p><a href="${esc(l.linkedin)}" rel="noopener">LinkedIn profile</a></p>` : ""}` : ""}
@@ -254,18 +265,9 @@ ${licencePanel()}
     .join("")}</div>
 </section>
 <section class="section section-tint">
-  <div class="wrap split">
-    <div class="split-head">
-      <h2>What we do</h2>
-      <p>Three services, each under one of our two SEC registrations: Issuing House and Corporate Investment Adviser.</p>
-      <a class="text-link" href="/services/">All services</a>
-    </div>
-    <div class="groups">${GROUPS.map(
-      (g) => `<div class="group"><h3>Under our ${esc(g)} registration</h3><ul>${services
-        .filter((s) => s.group === g)
-        .map((s) => `<li><a href="/services/${s.slug}/">${esc(s.title)}</a><p>${esc(s.summary)}</p></li>`)
-        .join("")}</ul></div>`
-    ).join("")}</div>
+  <div class="wrap">
+    <div class="section-head"><div><h2>What we do</h2><p class="section-intro">Three services, each under one of our two SEC registrations: Issuing House and Corporate Investment Adviser.</p></div></div>
+    <div class="svc-cards">${services.map(serviceCard).join("")}</div>
   </div>
 </section>
 <section class="section">
@@ -360,17 +362,9 @@ ${closing()}`;
 function buildServices() {
   const c = crumbs([["/", "Home"], ["/services/", "Services"]]);
   const body = `${pageHead("Our services", "Financial and transaction services for organisations raising capital, structuring transactions or making investment decisions.", c.html)}
-${GROUPS.map(
-  (g, i) => `<section class="section${i % 2 ? " section-tint" : ""}">
-  <div class="wrap split">
-    <div class="split-head"><h2>${esc(g)}</h2><p>Services under our SEC registration as ${g === "Issuing House" ? "an" : "a"} ${esc(g)}.</p></div>
-    <ul class="service-rows">${services
-      .filter((s) => s.group === g)
-      .map((s) => `<li><h3><a href="/services/${s.slug}/">${esc(s.title)}</a></h3><p>${esc(s.summary)}</p></li>`)
-      .join("")}</ul>
-  </div>
-</section>`
-).join("")}
+<section class="section">
+  <div class="wrap"><div class="svc-cards">${services.map(serviceCard).join("")}</div></div>
+</section>
 ${licencePanel()}
 ${closing()}`;
   write(
