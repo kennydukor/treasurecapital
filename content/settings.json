@@ -47,5 +47,6 @@
       "title": "Completion and follow-up",
       "text": "After closing we stay involved for reporting, compliance and the next decision."
     }
-  ]
+  ],
+  "showDraftContent": true
 }

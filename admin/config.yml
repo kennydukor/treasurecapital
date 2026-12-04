@@ -185,6 +185,7 @@ collections:
         file: content/settings.json
         format: json
         fields:
+          - { name: showDraftContent, label: Show draft content (sample transactions and unconfirmed mandates), widget: boolean, default: true, hint: "Turn off before launch. Sections with no confirmed content then disappear." }
           - { name: companyName, label: Company name, widget: string }
           - { name: shortName, label: Short name, widget: string }
           - { name: siteUrl, label: Site address, widget: string }

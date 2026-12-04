@@ -35,6 +35,8 @@ While a page's **Draft note** is filled in, the page shows a yellow banner and i
 
 ## Before launch: replace the placeholders
 
+While **Settings → Show draft content** is on, sample transactions and unconfirmed mandate lists appear with yellow labels, so the client can review them. Turn it off for launch: anything still marked as a sample is then hidden. If no confirmed transactions remain, the Transactions page link and home section disappear too.
+
 - [ ] Licence and registration numbers (Settings → Licences)
 - [ ] The six sample transactions. The build prints a warning while any remain.
 - [ ] Portraits (`src/assets/placeholders/portrait-*.svg`) and the hero and office images. Upload real photos in the CMS.

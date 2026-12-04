@@ -45,7 +45,8 @@ const page = (n) => readJson(path.join(CONTENT, "pages", n + ".json"));
 const home = page("home"), about = page("about");
 const services = readDir("services").sort(byOrder);
 const leaders = readDir("leadership").sort(byOrder);
-const transactions = readDir("transactions").sort(byOrder);
+const SHOW_DRAFTS = S.showDraftContent !== false;
+const transactions = readDir("transactions").filter((t) => SHOW_DRAFTS || !t.sample).sort(byOrder);
 const insights = readDir("insights").filter((i) => !i.draft).sort((a, b) => b.date.localeCompare(a.date));
 const GROUPS = [...new Set(services.map((s) => s.group))];
 const SITE = S.siteUrl.replace(/\/$/, "");
@@ -58,7 +59,7 @@ const markSvg = `<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><pat
 const NAV = [
   ["/about/", "About"],
   ["/services/", "Services"],
-  ["/transactions/", "Transactions"],
+  ...(transactions.length ? [["/transactions/", "Transactions"]] : []),
   ["/insights/", "Insights"],
 ];
 
@@ -108,7 +109,7 @@ function footer() {
       </div>
       <div>
         <h2 class="footer-h">Firm</h2>
-        <ul><li><a href="/about/">About</a></li><li><a href="/about/leadership/">Leadership</a></li><li><a href="/transactions/">Transactions</a></li><li><a href="/insights/">Insights</a></li><li><a href="/careers/">Careers</a></li></ul>
+        <ul><li><a href="/about/">About</a></li><li><a href="/about/leadership/">Leadership</a></li>${transactions.length ? '<li><a href="/transactions/">Transactions</a></li>' : ""}<li><a href="/insights/">Insights</a></li><li><a href="/careers/">Careers</a></li></ul>
       </div>
       <div>
         <h2 class="footer-h">Services</h2>
@@ -238,7 +239,7 @@ function buildHome() {
   const body = `<section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <h1>${esc(home.heroTitle)}</h1>
+      <h1>${home.heroTitle.split(/(?<=\.)\s+/).map((t) => `<span class="line">${esc(t)}</span>`).join(" ")}</h1>
       <p>${esc(home.heroText)}</p>
       <div class="actions"><a class="btn btn-light" href="/contact/">Discuss your requirements</a><a class="btn btn-ghost" href="/services/">See our services</a></div>
     </div>
@@ -272,12 +273,12 @@ ${licencePanel()}
     <ul class="audience">${home.audiences.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
   </div>
 </section>
-<section class="section section-tint">
+${transactions.length ? `<section class="section section-tint">
   <div class="wrap">
     <div class="section-head"><h2>Selected transactions</h2><a class="text-link" href="/transactions/">All transactions</a></div>
     <div class="tombstones">${transactions.slice(0, 3).map(tombstone).join("")}</div>
   </div>
-</section>
+</section>` : ""}
 <section class="section">
   <div class="wrap">
     <div class="section-head"><h2>Leadership</h2><a class="text-link" href="/about/leadership/">Meet the board</a></div>
@@ -393,7 +394,7 @@ ${closing()}`;
       provider: { "@type": "FinancialService", name: S.companyName, url: SITE + "/" },
       areaServed: "NG",
     };
-    const body = `${pageHead(s.title, s.summary, cs.html)}
+    const body = `${pageHead(s.title, s.summary, cs.html).replace("</div>\n</section>", `<p class="head-cta"><a class="btn" href="/contact/?service=${s.slug}">Discuss this service</a></p></div>\n</section>`)}
 <section class="section">
   <div class="wrap service-grid">
     <div class="prose">
@@ -402,7 +403,7 @@ ${closing()}`;
       <ul class="ticks">${s.whatWeDo.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       ${s.note ? `<p class="note">${esc(s.note)}</p>` : ""}
       ${s.whoFor?.length ? `<h2>Who it is for</h2><ul class="who">${s.whoFor.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-      ${s.mandates?.length ? `<h2>Typical mandates</h2>${s.mandatesDraft ? '<p class="draft-note">Draft list: confirm these mandate types before launch.</p>' : ""}<ul class="mandates">${s.mandates.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      ${s.mandates?.length && (SHOW_DRAFTS || !s.mandatesDraft) ? `<h2>Typical mandates</h2>${s.mandatesDraft ? '<p class="draft-note">Draft list: confirm these mandate types before launch.</p>' : ""}<ul class="mandates">${s.mandates.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
     </div>
     <aside class="service-aside">
       <h2>Discuss this service</h2>
@@ -541,12 +542,10 @@ function buildContact() {
       <button class="btn" type="submit">Send enquiry</button>
     </form>
     <aside class="contact-details">
-      <h2>Head office</h2>
-      <address>${S.addressLines.map(esc).join("<br>")}</address>
-      <p><a href="${esc(S.mapUrl)}" rel="noopener">Open in Google Maps</a></p>
-      <h2>Telephone</h2><p><a href="tel:${S.phone.replace(/\s/g, "")}">${esc(S.phone)}</a></p>
-      <h2>Email</h2><p><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></p>
-      <h2>Office hours</h2><p>${esc(S.officeHours)}</p>
+      <div><h2>Telephone</h2><p><a href="tel:${S.phone.replace(/\s/g, "")}">${esc(S.phone)}</a></p></div>
+      <div><h2>Email</h2><p><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></p></div>
+      <div><h2>Head office</h2><address>${S.addressLines.map(esc).join("<br>")}</address><p><a href="${esc(S.mapUrl)}" rel="noopener">Open in Google Maps</a></p></div>
+      <div><h2>Office hours</h2><p>${esc(S.officeHours)}</p></div>
     </aside>
   </div>
 </section>`;
@@ -581,7 +580,7 @@ buildHome();
 buildAbout();
 buildLeadership();
 buildServices();
-buildTransactions();
+if (transactions.length) buildTransactions();
 buildInsights();
 buildContact();
 buildSimple("careers", "/careers/");
