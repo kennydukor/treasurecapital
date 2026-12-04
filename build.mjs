@@ -54,7 +54,7 @@ const YEAR = new Date().getFullYear();
 const sitemap = [];
 
 // ---------------------------------------------------------------- shared markup
-const markSvg = `<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M3 0H26A14 14 0 0 1 40 14V37A3 3 0 0 1 37 40H14A14 14 0 0 1 0 26V3A3 3 0 0 1 3 0Z" fill="#1477C5" transform="translate(6 4) scale(1.12)"/><path d="M3 0H26A14 14 0 0 1 40 14V37A3 3 0 0 1 37 40H14A14 14 0 0 1 0 26V3A3 3 0 0 1 3 0Z" fill="#F2D21B" transform="translate(58 14) scale(0.86)"/><path d="M3 0H26A14 14 0 0 1 40 14V37A3 3 0 0 1 37 40H14A14 14 0 0 1 0 26V3A3 3 0 0 1 3 0Z" fill="#D7261E" transform="translate(16 56) scale(0.9)"/></svg>`;
+const markSvg = `<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M3 0H26A14 14 0 0 1 40 14V37A3 3 0 0 1 37 40H14A14 14 0 0 1 0 26V3A3 3 0 0 1 3 0Z" class="leaf-b" fill="#1477C5" transform="translate(6 4) scale(1.12)"/><path d="M3 0H26A14 14 0 0 1 40 14V37A3 3 0 0 1 37 40H14A14 14 0 0 1 0 26V3A3 3 0 0 1 3 0Z" class="leaf-y" fill="#F2D21B" transform="translate(58 14) scale(0.86)"/><path d="M3 0H26A14 14 0 0 1 40 14V37A3 3 0 0 1 37 40H14A14 14 0 0 1 0 26V3A3 3 0 0 1 3 0Z" class="leaf-r" fill="#D7261E" transform="translate(16 56) scale(0.9)"/></svg>`;
 
 const NAV = [
   ["/about/", "About"],
@@ -150,7 +150,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ""}
 <meta property="og:image" content="${ogImage}">
 <meta property="og:site_name" content="${esc(S.companyName)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0E2240">
+<meta name="theme-color" content="#0B2A47">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

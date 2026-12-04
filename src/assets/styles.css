@@ -1,10 +1,10 @@
 /* Treasure Capital & Trusts: site styles
-   Palette: navy and white, with the three logo colours kept inside the mark.
+   Palette: navy taken from the logo blue's hue (209°) and white; the three logo colours stay inside the mark.
    Signature: the logo's leaf shape (two rounded opposite corners) crops every photograph. */
 
 :root {
-  --navy: #0e2240;
-  --navy-deep: #081a33;
+  --navy: #0b2a47;
+  --navy-deep: #071c31;
   --ink: #16233a;
   --slate: #4b5a70;
   --mist: #eef2f6;
@@ -336,6 +336,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--blue); outline: 
 .site-footer a:hover { text-decoration: underline; }
 .footer-grid { display: grid; grid-template-columns: 4fr 2fr 3fr 3fr; gap: 32px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.14); }
 .brand-footer { color: #fff; margin-bottom: 20px; }
+/* Reversed logo for dark backgrounds: lighter blue and red so all three pieces read equally */
+.site-footer .leaf-b { fill: #4fa3e8; }
+.site-footer .leaf-r { fill: #f0564e; }
 .footer-h { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; color: #fff; margin-bottom: 12px; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; }
 .site-footer li { padding: 4px 0; }
