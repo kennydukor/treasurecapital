@@ -255,7 +255,7 @@ ${licencePanel()}
   <div class="wrap split">
     <div class="split-head">
       <h2>What we do</h2>
-      <p>Nine services across capital markets, treasury and advisory, each within our regulatory licences.</p>
+      <p>Capital raising, transaction and investment advisory services, within the scope of our SEC registration.</p>
       <a class="text-link" href="/services/">All services</a>
     </div>
     <div class="groups">${GROUPS.map(
@@ -340,7 +340,7 @@ function buildLeadership() {
     jobTitle: l.role,
     worksFor: { "@type": "Organization", name: S.companyName },
   }));
-  const body = `${pageHead("Leadership", "The board brings together experience in bank treasury, credit, dealing and financial technology.", c.html)}
+  const body = `${pageHead("Leadership", "The board brings together experience in capital markets, bank treasury, credit and financial technology.", c.html)}
 <section class="section"><div class="wrap leaders leaders-full">${leaders.map((l) => leaderCard(l, true)).join("")}</div></section>
 ${closing()}`;
   write(
@@ -357,7 +357,7 @@ ${closing()}`;
 
 function buildServices() {
   const c = crumbs([["/", "Home"], ["/services/", "Services"]]);
-  const body = `${pageHead("Our services", "Financial and transaction services for organisations raising capital, managing funds or making investment decisions.", c.html)}
+  const body = `${pageHead("Our services", "Financial and transaction services for organisations raising capital, structuring transactions or making investment decisions.", c.html)}
 ${GROUPS.map(
   (g, i) => `<section class="section${i % 2 ? " section-tint" : ""}">
   <div class="wrap split">
@@ -376,7 +376,7 @@ ${closing()}`;
     layout({
       urlPath: "/services/",
       title: "Services | Treasure Capital & Trusts, Lagos",
-      description: "Issuing House, debt structuring, infrastructure financing, treasury, government securities, FX, Bureau de Change, advisory and training.",
+      description: "Capital raising and Issuing House services, transaction structuring, corporate finance, corporate investment advisory and financial resource management.",
       body,
       jsonld: [c.ld],
     })
@@ -441,7 +441,7 @@ ${closing()}`;
     layout({
       urlPath: "/transactions/",
       title: "Transactions | Treasure Capital & Trusts",
-      description: "Bond offers, restructurings, infrastructure financings and advisory mandates handled by Treasure Capital & Trusts Limited.",
+      description: "Capital raising, transaction structuring and advisory mandates handled by Treasure Capital & Trusts Limited.",
       body,
       jsonld: [c.ld],
     })

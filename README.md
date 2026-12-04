@@ -26,7 +26,7 @@ Go to `https://treasurecapitalng.com/admin/` and log in. Publishing uses an edit
 | --- | --- |
 | Insights | Articles. Tick **Hide from site** to keep a draft offline. |
 | Transactions | Deal tombstones. Untick **Sample entry** on real ones. |
-| Services | The nine service pages and their order and group. |
+| Services | The service pages and their order and group. |
 | Leadership | Directors' portraits and biographies. |
 | Pages | Home, About, Careers, Privacy notice and Disclaimer text. |
 | Settings | Phone, email, address, licences and numbers, footer regulatory statement, engagement steps. |

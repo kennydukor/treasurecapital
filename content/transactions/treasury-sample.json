@@ -1,10 +1,10 @@
 {
   "issuer": "Pension fund administrator",
-  "instrument": "Government securities portfolio",
-  "category": "Treasury and markets",
+  "instrument": "Investment policy review",
+  "category": "Advisory",
   "size": "₦[amount]",
   "year": "[Year]",
-  "role": "Investment adviser",
+  "role": "Corporate investment adviser",
   "order": 6,
   "sample": true
 }

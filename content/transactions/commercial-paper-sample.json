@@ -1,10 +1,10 @@
 {
   "issuer": "Consumer goods company",
   "instrument": "Commercial paper programme",
-  "category": "Debt capital markets",
+  "category": "Capital raising",
   "size": "₦[amount]",
   "year": "[Year]",
-  "role": "Arranger",
+  "role": "Issuing House",
   "order": 4,
   "sample": true
 }

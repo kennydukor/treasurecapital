@@ -9,3 +9,25 @@
 /lockindex.php           /404.html  404
 /sitemap-index.xml       /sitemap.xml  301
 /sitemap-index-1.xml     /sitemap.xml  301
+# Old Mobirise pages to new URLs (keeps existing links and Google rankings)
+/index.html      /                 301
+/aboutus.html    /about/           301
+/services.html   /services/        301
+/contact.html    /contact/         301
+/careers.html    /careers/         301
+
+# Files from the old, compromised server: tell search engines they are gone
+/lockindex.php           /404.html  404
+/sitemap-index.xml       /sitemap.xml  301
+/sitemap-index-1.xml     /sitemap.xml  301
+
+# Service pages from the first draft that are outside the SEC scope
+/services/issuing-house/             /services/capital-raising/   301
+/services/debt-structuring/          /services/transaction-structuring/  301
+/services/investment-advisory/       /services/corporate-investment-advisory/  301
+/services/infrastructure-financing/  /services/  301
+/services/treasury-management/       /services/  301
+/services/government-securities/     /services/  301
+/services/commodities-and-currency/  /services/  301
+/services/bureau-de-change/          /services/  301
+/services/training-and-consulting/   /services/  301
