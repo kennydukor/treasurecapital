@@ -132,19 +132,22 @@ collections:
           - { name: heroText, label: Introduction, widget: text }
           - { name: heroImage, label: Hero image, widget: image }
           - { name: heroImageAlt, label: Hero image description, widget: string }
-          - name: facts
-            label: Key facts
+          - name: trackRecord
+            label: Track record figures
             widget: list
-            max: 3
+            max: 4
             fields:
-              - { name: value, label: Fact, widget: string }
-              - { name: label, label: Explanation, widget: string }
+              - { name: value, label: Figure, widget: string, hint: "For example 2009, ₦45bn or 28" }
+              - { name: label, label: What it measures, widget: string }
+              - { name: draft, label: Still to be confirmed, widget: boolean, default: false, required: false }
+          - { name: statement, label: Statement under the figures, widget: text }
           - name: audiences
             label: Who we work with
             widget: list
             field: { name: item, label: Client type, widget: string }
           - { name: closingTitle, label: Closing heading, widget: string }
           - { name: closingText, label: Closing text, widget: text }
+          - { name: closingImage, label: Closing photo, widget: image }
       - name: about
         label: About page
         file: content/pages/about.json

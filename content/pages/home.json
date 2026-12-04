@@ -5,20 +5,6 @@
   "heroText": "Treasure Capital helps businesses, institutions and public-sector organisations raise capital, structure transactions and manage financial resources, with a clear understanding of the Nigerian market.",
   "heroImage": "/assets/uploads/hero-skyline-dusk.jpg",
   "heroImageAlt": "City skyline at dusk reflected in still water",
-  "facts": [
-    {
-      "value": "Since 2009",
-      "label": "Advising from our head office in Victoria Island, Lagos"
-    },
-    {
-      "value": "Public and private sector",
-      "label": "Corporates, government institutions and institutional investors"
-    },
-    {
-      "value": "Bank-trained team",
-      "label": "Directors from treasury, credit and dealing roles at Nigerian and international banks"
-    }
-  ],
   "audiences": [
     "Corporates and privately owned businesses",
     "Federal, state and local government institutions",
@@ -27,5 +13,29 @@
     "Organisations seeking capital or evaluating investments"
   ],
   "closingTitle": "Let's discuss your financial requirements.",
-  "closingText": "If your organisation is considering a capital raise, evaluating a transaction or needs support with an investment matter, we would be pleased to hear from you."
+  "closingText": "If your organisation is considering a capital raise, evaluating a transaction or needs support with an investment matter, we would be pleased to hear from you.",
+  "trackRecord": [
+    {
+      "value": "2009",
+      "label": "Established in Lagos",
+      "draft": false
+    },
+    {
+      "value": "No. 1599",
+      "label": "SEC registration as Issuing House and Corporate Investment Adviser",
+      "draft": false
+    },
+    {
+      "value": "₦[—]bn",
+      "label": "Value of offers and transactions advised (to confirm)",
+      "draft": true
+    },
+    {
+      "value": "[—]",
+      "label": "Mandates completed since 2009 (to confirm)",
+      "draft": true
+    }
+  ],
+  "statement": "We work with companies, governments and institutions on decisions that shape their balance sheets: raising capital, structuring transactions and deploying financial resources.",
+  "closingImage": "/assets/uploads/meeting-advisers.jpg"
 }

@@ -91,13 +91,14 @@ function header(active) {
       `<li><a href="${href}"${active.startsWith(href) ? ' aria-current="page"' : ""}>${label}</a></li>`
   ).join("");
   return `<a class="skip" href="#main">Skip to content</a>
+<div class="utility"><div class="wrap utility-inner"><span>Established 2009, Lagos</span><span class="utility-right"><span class="utility-reg">SEC registration no. 1599</span><a href="tel:${S.phone.replace(/\s/g, "")}">${esc(S.phone)}</a></span></div></div>
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="${esc(S.companyName)}, home">${markSvg}<span class="brand-name">Treasure Capital <span class="amp">&amp;</span> Trusts</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <div class="nav-backdrop" hidden></div>
     <nav id="site-nav" class="site-nav" aria-label="Main">
-      <ul>${links}<li><a class="btn btn-small" href="/contact/"${active.startsWith("/contact/") ? ' aria-current="page"' : ""}>Contact us</a></li></ul>
+      <ul>${links}<li><a class="btn btn-small" href="/contact/"${active.startsWith("/contact/") ? ' aria-current="page"' : ""}>Contact</a></li></ul>
     </nav>
   </div>
 </header>`;
@@ -205,12 +206,12 @@ const licencePanel = () => `<section class="licences" aria-labelledby="licences-
 </section>`;
 
 const chevron = `<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const serviceCard = (s) => `<a class="svc-card" href="/services/${s.slug}/">
-  <span class="svc-reg">SEC: ${esc(s.group)}</span>
-  <h3>${esc(s.title)}</h3>
-  <p>${esc(s.summary)}</p>
-  <span class="svc-cta">View service ${chevron}</span>
-</a>`;
+const serviceRow = (s) => `<li><a class="svc-row" href="/services/${s.slug}/">
+  <span class="svc-title"><span class="svc-reg">SEC: ${esc(s.group)}</span><span class="svc-name">${esc(s.title)}</span></span>
+  <span class="svc-sum">${esc(s.summary)}</span>
+  <span class="svc-go" aria-hidden="true">${chevron}</span>
+</a></li>`;
+const serviceIndex = () => `<ul class="svc-index">${services.map(serviceRow).join("")}</ul>`;
 
 const tombstone = (t) => `<article class="tombstone">
   ${t.sample ? '<p class="sample">Sample entry, replace before launch</p>' : ""}
@@ -238,7 +239,8 @@ const leaderCard = (l, withBio = false) => `<article class="leader${withBio ? ""
   ${withBio ? `<p>${esc(l.summary)}</p><details><summary>Full biography</summary>${md(l.bio)}</details>${l.linkedin ? `<p><a href="${esc(l.linkedin)}" rel="noopener">LinkedIn profile</a></p>` : ""}` : ""}
 </article>`;
 
-const closing = () => `<section class="closing">
+const closing = () => `<section class="closing${home.closingImage ? " has-photo" : ""}">
+  ${home.closingImage ? `<img class="closing-photo" src="${esc(home.closingImage)}" alt="" width="1800" height="1200" loading="lazy">` : ""}
   <div class="wrap closing-inner">
     <h2>${esc(home.closingTitle)}</h2>
     <p>${esc(home.closingText)}</p>
@@ -246,54 +248,66 @@ const closing = () => `<section class="closing">
   </div>
 </section>`;
 
+const trackRecord = () => {
+  const items = (home.trackRecord || []).filter((t) => SHOW_DRAFTS || !t.draft);
+  return items.length ? `<section class="track" aria-label="Track record">
+  <div class="wrap"><dl class="track-list">${items
+    .map((t) => `<div class="track-item${t.draft ? " is-draft" : ""}"><dt>${esc(t.label)}</dt><dd>${esc(t.value)}</dd></div>`)
+    .join("")}</dl>${items.some((t) => t.draft) ? '<p class="draft-note track-note">Figures in brackets are placeholders: confirm with the client before launch.</p>' : ""}</div>
+</section>` : "";
+};
+
 // ---------------------------------------------------------------- pages
 function buildHome() {
-  const body = `<section class="hero hero-intro">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <h1>${home.heroTitle.split(/(?<=\.)\s+/).map((t) => `<span class="line">${esc(t)}</span>`).join(" ")}</h1>
-      <p>${esc(home.heroText)}</p>
-      <div class="actions"><a class="btn btn-light" href="/contact/">Discuss your requirements</a><a class="btn btn-ghost" href="/services/">See our services</a></div>
-    </div>
-    <figure class="hero-figure"><img src="${esc(home.heroImage)}" alt="${esc(home.heroImageAlt)}" width="1200" height="1200" fetchpriority="high"></figure>
+  const [feature, ...others] = insights;
+  const body = `<section class="hero hero-full">
+  <img class="hero-photo" src="${esc(home.heroImage)}" alt="${esc(home.heroImageAlt)}" width="1600" height="1600" fetchpriority="high">
+  <div class="wrap hero-content">
+    <h1>${home.heroTitle.split(/(?<=\.)\s+/).map((t) => `<span class="line">${esc(t)}</span>`).join(" ")}</h1>
+    <p>${esc(home.heroText)}</p>
+    <div class="actions"><a class="btn btn-light" href="/contact/">Discuss your requirements</a><a class="btn btn-ghost" href="/services/">Our services</a></div>
   </div>
 </section>
-${licencePanel()}
-<section class="section">
-  <div class="wrap facts">${home.facts
-    .map((f) => `<div class="fact"><p class="fact-value">${esc(f.value)}</p><p>${esc(f.label)}</p></div>`)
-    .join("")}</div>
+${trackRecord()}
+<section class="section statement-section">
+  <div class="wrap statement-grid">
+    <p class="statement">${esc(home.statement)}</p>
+    <div class="statement-side"><p>Registered with the Securities and Exchange Commission, Nigeria, as an Issuing House and Corporate Investment Adviser.</p><a class="text-link" href="/about/">About the firm</a></div>
+  </div>
 </section>
 <section class="section section-tint">
-  <div class="wrap">
-    <div class="section-head"><div><h2>What we do</h2><p class="section-intro">Three services, each under one of our two SEC registrations: Issuing House and Corporate Investment Adviser.</p></div></div>
-    <div class="svc-cards">${services.map(serviceCard).join("")}</div>
-  </div>
-</section>
-<section class="section">
   <div class="wrap split">
-    <div class="split-head"><h2>Who we work with</h2><p>Organisations that need capital, need to deploy it well, or both.</p></div>
-    <ul class="audience">${home.audiences.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
+    <div class="split-head"><h2>What we do</h2><p>Three services, each under one of our two SEC registrations.</p><a class="text-link" href="/services/">All services</a></div>
+    ${serviceIndex()}
   </div>
 </section>
-${transactions.length ? `<section class="section section-tint">
+${transactions.length ? `<section class="section">
   <div class="wrap">
     <div class="section-head"><h2>Selected transactions</h2><a class="text-link" href="/transactions/">All transactions</a></div>
     <div class="tombstones">${transactions.slice(0, 3).map(tombstone).join("")}</div>
   </div>
 </section>` : ""}
+<section class="section section-tint">
+  <div class="wrap split">
+    <div class="split-head"><h2>Who we work with</h2><p>Organisations that need capital, need to deploy it well, or both.</p></div>
+    <ul class="audience">${home.audiences.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
+  </div>
+</section>
 <section class="section">
   <div class="wrap">
     <div class="section-head"><h2>Leadership</h2><a class="text-link" href="/about/leadership/">Meet the board</a></div>
     <div class="leaders">${leaders.map((l) => leaderCard(l)).join("")}</div>
   </div>
 </section>
-<section class="section section-tint">
+${feature ? `<section class="section section-tint">
   <div class="wrap">
     <div class="section-head"><h2>Insights</h2><a class="text-link" href="/insights/">All insights</a></div>
-    <div class="insights">${insights.slice(0, 3).map(insightItem).join("")}</div>
+    <div class="insight-layout">
+      <div class="insight-feature">${insightItem(feature)}</div>
+      <ul class="insight-list">${others.slice(0, 3).map((a) => `<li><a href="/insights/${a.slug}/"><span class="insight-topic">${esc(a.topic)}</span><span class="insight-list-title">${esc(a.title)}</span><time datetime="${a.date}">${fmtDate(a.date)}</time></a></li>`).join("")}</ul>
+    </div>
   </div>
-</section>
+</section>` : ""}
 ${closing()}`;
   write("index.html", layout({ urlPath: "/", title: home.seoTitle, description: home.seoDescription, body, identity: true }));
 }
@@ -304,7 +318,7 @@ function buildAbout() {
 <section class="section">
   <div class="wrap about-grid">
     <div class="prose">${md(about.body)}</div>
-    <figure class="leaf-figure"><img src="${esc(about.image)}" alt="${esc(about.imageAlt)}" width="1200" height="800" loading="lazy"></figure>
+    <figure class="photo-figure"><img src="${esc(about.image)}" alt="${esc(about.imageAlt)}" width="1200" height="800" loading="lazy"></figure>
   </div>
 </section>
 <section class="section section-tint">
@@ -363,7 +377,7 @@ function buildServices() {
   const c = crumbs([["/", "Home"], ["/services/", "Services"]]);
   const body = `${pageHead("Our services", "Financial and transaction services for organisations raising capital, structuring transactions or making investment decisions.", c.html)}
 <section class="section">
-  <div class="wrap"><div class="svc-cards">${services.map(serviceCard).join("")}</div></div>
+  <div class="wrap">${serviceIndex()}</div>
 </section>
 ${licencePanel()}
 ${closing()}`;
