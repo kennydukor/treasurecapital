@@ -19,7 +19,44 @@
     });
   }
 
-  // Filters on Transactions and Insights
+  // Home: transparent header over the hero, solid white once the page scrolls
+  var header = document.querySelector(".site-header.is-overlay");
+  var utility = document.querySelector(".utility");
+  if (header) {
+    var syncHeader = function () {
+      var uh = utility ? utility.offsetHeight + (document.querySelector(".announce") ? document.querySelector(".announce").offsetHeight : 0) : 0;
+      header.style.setProperty("--utility-h", Math.max(0, uh - window.scrollY) + "px");
+      header.classList.toggle("is-solid", window.scrollY > uh + 8 || (nav && nav.classList.contains("open")));
+    };
+    syncHeader();
+    window.addEventListener("scroll", syncHeader, { passive: true });
+    window.addEventListener("resize", syncHeader);
+    if (toggle) toggle.addEventListener("click", syncHeader);
+  }
+
+  // Hero video: skip it for visitors who prefer less motion or are saving data
+  var video = document.querySelector(".hero-video");
+  if (video) {
+    var saveData = navigator.connection && navigator.connection.saveData;
+    if (saveData || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { video.remove(); }
+  }
+
+  // Services: the preview photo follows the hovered or focused row
+  document.querySelectorAll(".svc-showcase").forEach(function (box) {
+    var imgs = box.querySelectorAll(".svc-preview img");
+    var rows = box.querySelectorAll(".svc-row");
+    function show(slug) {
+      imgs.forEach(function (i) { i.classList.toggle("is-active", i.getAttribute("data-svc") === slug); });
+      rows.forEach(function (r) { r.classList.toggle("is-active", r.getAttribute("data-svc") === slug); });
+    }
+    rows.forEach(function (r) {
+      r.addEventListener("mouseenter", function () { show(r.getAttribute("data-svc")); });
+      r.addEventListener("focus", function () { show(r.getAttribute("data-svc")); });
+    });
+    box.addEventListener("mouseleave", function () { rows.forEach(function (r) { r.classList.remove("is-active"); }); });
+  });
+
+  // Filters on Transactions, Insights and Newsroom
   var buttons = document.querySelectorAll(".filter");
   buttons.forEach(function (btn) {
     btn.addEventListener("click", function () {

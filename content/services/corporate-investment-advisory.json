@@ -26,5 +26,15 @@
   "note": "Advice reflects each client's objectives, circumstances and risk considerations, and the applicable regulations. We advise; we do not hold or manage client funds.",
   "seoTitle": "Corporate investment advisory | Treasure Capital",
   "seoDescription": "We advise businesses and institutions on investment decisions and on planning the use of their financial resources.",
-  "banner": "/assets/uploads/insight-bridge-dawn.jpg"
+  "banner": "/assets/uploads/insight-bridge-dawn.jpg",
+  "faq": [
+    {
+      "q": "Do you manage client funds?",
+      "a": "No. We advise on investment decisions within our registration as a Corporate Investment Adviser. Clients keep control of their funds."
+    },
+    {
+      "q": "What does an advisory mandate cover?",
+      "a": "We agree the scope in writing at the start: typically a review of objectives and risk appetite, an assessment of the options and written recommendations to management or the board."
+    }
+  ]
 }

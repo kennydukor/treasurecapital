@@ -24,12 +24,15 @@ Go to `https://treasurecapitalng.com/admin/` and log in. Publishing uses an edit
 
 | Collection | What it controls |
 | --- | --- |
-| Insights | Articles. Tick **Hide from site** to keep a draft offline. |
-| Transactions | Deal tombstones. Untick **Sample entry** on real ones. |
-| Services | The service pages and their order and group. |
-| Leadership | Directors' portraits and biographies. |
-| Pages | Home, About, Careers, Privacy notice and Disclaimer text. |
-| Settings | Phone, email, address, licences and numbers, footer regulatory statement, engagement steps. |
+| Insights | Articles, with topic, cover image and the service pages they appear on. Tick **Hide from site** to keep a draft offline. |
+| Newsroom | Appointments, mandates, announcements and notices. **Show first on the home page** puts an item in "Latest news". |
+| Transactions | Deals, with client logo, our role, year, related service and **Feature on the home page**. No transaction values. Untick **Sample entry** on real ones. |
+| Services | The service pages: text, who it is for, typical mandates, client questions and banner photo. |
+| Board and management | Portraits, roles and biographies; choose Board, Management or both. |
+| Careers | Open roles. A role disappears after its closing date or when **Open for applications** is unticked. |
+| Documents | Company profile, regulatory disclosures and forms (PDF). The page appears once the first document is published. |
+| Pages | Home (hero photo and optional video, track record, statement, photo panel, closing photo), About, Careers text, Privacy notice, Disclaimer. |
+| Settings | Contact details, licences, Company Secretary, Adire pattern, social links, announcement bar, banner photos for each page, sharing image, and the **Show draft content** switch. |
 
 While a page's **Draft note** is filled in, the page shows a yellow banner and is hidden from Google. Clear the note once legal review is done.
 
@@ -46,6 +49,11 @@ While **Settings → Show draft content** is on, sample transactions and unconfi
 - [ ] Legal review of the Privacy notice and Disclaimer, then clear their draft notes
 - [ ] Review the three starter Insights articles, then publish or replace them
 - [ ] Analytics: add Plausible or Google Analytics 4 to the `<head>` in `build.mjs`, then update the privacy notice to match
+
+## Swapping the hero video and the Adire pattern
+
+- **Hero video:** Pages → Home page → Hero video. MP4, 10 to 15 seconds, no sound, under 8 MB. The hero photo shows while it loads, and in place of it for visitors who turn on reduced motion or data saving.
+- **Adire pattern:** Settings → Adire pattern tile. A seamless square tile, white lines on a transparent background (SVG or PNG). The site shows it faintly on navy sections. The current tile is a placeholder.
 
 ## Run locally
 

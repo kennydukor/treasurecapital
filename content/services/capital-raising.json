@@ -28,5 +28,19 @@
   "note": "The right structure depends on the funding requirement, the issuer's financial position and the applicable regulations.",
   "seoTitle": "Capital raising and Issuing House services | Treasure Capital",
   "seoDescription": "We help companies, governments and institutions raise capital through the capital market, as an SEC-registered Issuing House.",
-  "banner": "/assets/uploads/insight-offer-document.jpg"
+  "banner": "/assets/uploads/insight-offer-document.jpg",
+  "faq": [
+    {
+      "q": "What does an Issuing House do?",
+      "a": "An Issuing House advises the issuer, structures the offer, leads preparation of the offer documents, manages filings with the Securities and Exchange Commission and coordinates the other parties until the offer is completed."
+    },
+    {
+      "q": "Which instruments can you help us issue?",
+      "a": "We advise on bonds, equity and other capital market instruments. The right instrument depends on the amount needed, how long it is needed for and how it will be repaid."
+    },
+    {
+      "q": "How long does a capital raise take?",
+      "a": "It depends on the instrument, the approvals required and how ready the issuer's information is. We set out a timetable at the start of each mandate."
+    }
+  ]
 }

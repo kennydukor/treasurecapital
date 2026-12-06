@@ -68,6 +68,29 @@
     },
     "contact": {
       "image": "/assets/uploads/meeting-room.jpg"
+    },
+    "news": {
+      "image": "/assets/uploads/meeting-advisers.jpg"
+    },
+    "careers": {
+      "image": "/assets/uploads/meeting-room.jpg"
+    },
+    "documents": {
+      "image": "/assets/uploads/insight-offer-document.jpg"
     }
+  },
+  "patternImage": "/assets/pattern-adire.svg",
+  "social": {
+    "linkedin": "",
+    "x": ""
+  },
+  "announcement": {
+    "enabled": false,
+    "text": "",
+    "linkText": "",
+    "link": ""
+  },
+  "seo": {
+    "defaultImage": "/assets/og-default.png"
   }
 }

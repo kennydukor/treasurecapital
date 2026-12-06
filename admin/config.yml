@@ -37,7 +37,29 @@ collections:
       - { name: image, label: Cover image, widget: image, hint: "1200 × 675 pixels." }
       - { name: readingMinutes, label: Reading time (minutes), widget: number, default: 3, value_type: int }
       - { name: body, label: Article, widget: markdown }
+      - { name: services, label: Related services, widget: relation, collection: services, value_field: "{{slug}}", search_fields: [title], display_fields: [title], multiple: true, required: false, hint: "The article appears on these service pages." }
       - { name: draft, label: Hide from site, widget: boolean, default: false, required: false }
+
+  # ------------------------------------------------------------ Newsroom
+  - name: news
+    label: Newsroom
+    label_singular: News item
+    folder: content/news
+    format: json
+    extension: json
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{date}})"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Headline, widget: string }
+      - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DD", date_format: "D MMMM YYYY", time_format: false }
+      - { name: type, label: Type, widget: select, options: ["Appointment", "Mandate", "Announcement", "Regulatory notice", "Event"] }
+      - { name: image, label: Photo, widget: image, required: false }
+      - { name: summary, label: Summary, widget: text }
+      - { name: body, label: Story, widget: markdown }
+      - { name: featured, label: Show first on the home page, widget: boolean, default: false, required: false }
+      - { name: draft, label: Draft (shown only while draft content is on), widget: boolean, default: false, required: false }
 
   # ------------------------------------------------------------ Transactions
   - name: transactions
@@ -59,6 +81,9 @@ collections:
         options: ["Capital raising", "Corporate finance", "Investment advisory"]
       - { name: year, label: Year, widget: string }
       - { name: role, label: Our role, widget: string }
+      - { name: logo, label: Client logo, widget: image, required: false, hint: "PNG or SVG on a transparent or white background. Leave empty if the client is not named." }
+      - { name: service, label: Service, widget: relation, collection: services, value_field: "{{slug}}", search_fields: [title], display_fields: [title], required: false }
+      - { name: featured, label: Feature on the home page, widget: boolean, default: false, required: false }
       - { name: order, label: Display order, widget: number, value_type: int, default: 10 }
       - { name: sample, label: Sample entry (remove before launch), widget: boolean, default: false, required: false }
 
@@ -85,7 +110,15 @@ collections:
         widget: list
         field: { name: item, label: Item, widget: string }
       - { name: note, label: Note (optional), widget: text, required: false }
-      - { name: banner, label: Banner photo, widget: image, required: false, hint: "Wide photo behind the page title, at least 1600 × 900 pixels." }
+      - { name: banner, label: Banner photo, widget: image, required: false, hint: "Wide photo behind the page title and in the services preview, at least 1600 × 900 pixels." }
+      - name: faq
+        label: Questions clients ask
+        widget: list
+        required: false
+        summary: "{{q}}"
+        fields:
+          - { name: q, label: Question, widget: string }
+          - { name: a, label: Answer, widget: text }
       - name: whoFor
         label: Who it is for
         widget: list
@@ -118,6 +151,44 @@ collections:
       - { name: bio, label: Full biography, widget: markdown, required: false }
       - { name: linkedin, label: LinkedIn URL, widget: string, required: false }
 
+  # ------------------------------------------------------------ Careers
+  - name: careers
+    label: Careers
+    label_singular: Role
+    folder: content/careers
+    format: json
+    extension: json
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{closingDate}})"
+    fields:
+      - { name: title, label: Job title, widget: string }
+      - { name: location, label: Location, widget: string, default: "Lagos" }
+      - { name: type, label: Type, widget: select, options: ["Full time", "Part time", "Contract", "Internship"], default: "Full time" }
+      - { name: closingDate, label: Closing date, widget: datetime, format: "YYYY-MM-DD", date_format: "D MMMM YYYY", time_format: false, required: false, hint: "The role disappears from the site after this date." }
+      - { name: open, label: Open for applications, widget: boolean, default: true }
+      - { name: applyEmail, label: Applications to (email), widget: string, required: false, hint: "Leave empty to use the main enquiries email." }
+      - { name: description, label: Description, widget: markdown }
+
+  # ------------------------------------------------------------ Documents
+  - name: documents
+    label: Documents
+    label_singular: Document
+    folder: content/documents
+    format: json
+    extension: json
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{category}})"
+    media_folder: /src/assets/uploads/documents
+    public_folder: /assets/uploads/documents
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: category, label: Category, widget: select, options: ["Company", "Regulatory disclosures", "Forms"] }
+      - { name: file, label: File, widget: file, hint: "PDF preferred." }
+      - { name: description, label: Short description, widget: string, required: false }
+      - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DD", date_format: "D MMMM YYYY", time_format: false, required: false }
+
   # ------------------------------------------------------------ Pages
   - name: pages
     label: Pages
@@ -131,7 +202,8 @@ collections:
           - { name: seoDescription, label: Search description, widget: text }
           - { name: heroTitle, label: Headline, widget: string }
           - { name: heroText, label: Introduction, widget: text }
-          - { name: heroImage, label: Hero image, widget: image }
+          - { name: heroImage, label: Hero photo (also shown while the video loads), widget: image }
+          - { name: heroVideo, label: Hero video (optional), widget: file, required: false, hint: "MP4, 10 to 15 seconds, no sound, under 8 MB. Leave empty to show the photo only." }
           - { name: heroImageAlt, label: Hero image description, widget: string }
           - name: trackRecord
             label: Track record figures
@@ -142,6 +214,13 @@ collections:
               - { name: label, label: What it measures, widget: string }
               - { name: draft, label: Still to be confirmed, widget: boolean, default: false, required: false }
           - { name: statement, label: Statement under the figures, widget: text }
+          - name: feature
+            label: Photo and panel section
+            widget: object
+            fields:
+              - { name: title, label: Heading, widget: string }
+              - { name: image, label: Photo, widget: image }
+              - { name: imageAlt, label: Photo description, widget: string }
           - name: audiences
             label: Who we work with
             widget: list
@@ -217,6 +296,27 @@ collections:
               - { name: registerUrl, label: Link to public register, widget: string, required: false }
           - { name: regulatoryStatement, label: Footer regulatory statement, widget: text }
           - { name: companySecretary, label: Company Secretary, widget: string, required: false }
+          - { name: patternImage, label: Adire pattern tile, widget: image, hint: "Seamless square tile, white lines on a transparent background (SVG or PNG). Shown faintly on navy sections." }
+          - name: social
+            label: Social links
+            widget: object
+            fields:
+              - { name: linkedin, label: LinkedIn page, widget: string, required: false }
+              - { name: x, label: X (Twitter), widget: string, required: false }
+          - name: announcement
+            label: Announcement bar
+            widget: object
+            hint: "A yellow bar across the top of every page, for important notices."
+            fields:
+              - { name: enabled, label: Show the bar, widget: boolean, default: false }
+              - { name: text, label: Message, widget: string, required: false }
+              - { name: linkText, label: Link text, widget: string, required: false }
+              - { name: link, label: Link address, widget: string, required: false }
+          - name: seo
+            label: Search and sharing defaults
+            widget: object
+            fields:
+              - { name: defaultImage, label: Default sharing image (1200 × 630), widget: image }
           - name: banners
             label: Page banner photos
             widget: object
@@ -228,6 +328,9 @@ collections:
               - { name: transactions, label: Transactions, widget: object, fields: [{ name: image, label: Photo, widget: image, required: false }] }
               - { name: insights, label: Insights, widget: object, fields: [{ name: image, label: Photo, widget: image, required: false }] }
               - { name: contact, label: Contact, widget: object, fields: [{ name: image, label: Photo, widget: image, required: false }] }
+              - { name: news, label: Newsroom, widget: object, fields: [{ name: image, label: Photo, widget: image, required: false }] }
+              - { name: careers, label: Careers, widget: object, fields: [{ name: image, label: Photo, widget: image, required: false }] }
+              - { name: documents, label: Documents, widget: object, fields: [{ name: image, label: Photo, widget: image, required: false }] }
           - name: engagementSteps
             label: How an engagement runs
             widget: list

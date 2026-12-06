@@ -5,5 +5,8 @@
   "year": "[Year]",
   "role": "Corporate investment adviser",
   "order": 6,
-  "sample": true
+  "sample": true,
+  "logo": "",
+  "service": "corporate-investment-advisory",
+  "featured": false
 }

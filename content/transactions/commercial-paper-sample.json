@@ -5,5 +5,8 @@
   "year": "[Year]",
   "role": "Issuing House",
   "order": 4,
-  "sample": true
+  "sample": true,
+  "logo": "",
+  "service": "capital-raising",
+  "featured": false
 }

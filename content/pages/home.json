@@ -32,5 +32,11 @@
     }
   ],
   "statement": "We work with companies, governments and institutions on decisions that shape their balance sheets: raising capital, structuring transactions and deploying financial resources.",
-  "closingImage": "/assets/uploads/meeting-advisers.jpg"
+  "closingImage": "/assets/uploads/meeting-advisers.jpg",
+  "heroVideo": "",
+  "feature": {
+    "title": "How we work",
+    "image": "/assets/uploads/meeting-room.jpg",
+    "imageAlt": "Meeting room with a walnut table and a view of city towers"
+  }
 }

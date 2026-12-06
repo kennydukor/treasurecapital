@@ -27,5 +27,15 @@
   "note": "",
   "seoTitle": "Corporate finance and transaction advisory | Treasure Capital",
   "seoDescription": "We advise management and boards on funding, capital structure and how to structure transactions that work.",
-  "banner": "/assets/uploads/insight-facade.jpg"
+  "banner": "/assets/uploads/insight-facade.jpg",
+  "faq": [
+    {
+      "q": "When should a company review its capital structure?",
+      "a": "Before a major investment, a refinancing or an acquisition, or when the cost or timing of existing debt no longer fits the business's cash flow."
+    },
+    {
+      "q": "Do you work with a company's lawyers and auditors?",
+      "a": "Yes. We coordinate with legal advisers, accountants and other transaction parties so that the financial structure and the documents fit together."
+    }
+  ]
 }

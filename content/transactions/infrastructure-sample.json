@@ -5,5 +5,8 @@
   "year": "[Year]",
   "role": "Financial adviser",
   "order": 5,
-  "sample": true
+  "sample": true,
+  "logo": "",
+  "service": "corporate-finance",
+  "featured": false
 }
