@@ -50,6 +50,10 @@ While **Settings → Show draft content** is on, sample transactions and unconfi
 - [ ] Review the three starter Insights articles, then publish or replace them
 - [ ] Analytics: add Plausible or Google Analytics 4 to the `<head>` in `build.mjs`, then update the privacy notice to match
 
+## Keeping "Market at a glance" current
+
+Settings → Market at a glance holds five figures with their dates and sources. Update them after each CBN rate decision (next: 22–23 February 2027), each monthly inflation release and each FGN bond auction. Out-of-date figures undermine trust, so delete a figure rather than leave it stale.
+
 ## Swapping the hero video and the Adire pattern
 
 - **Hero video:** Pages → Home page → Hero video. MP4, 10 to 15 seconds, no sound, under 8 MB. The hero photo shows while it loads, and in place of it for visitors who turn on reduced motion or data saving.

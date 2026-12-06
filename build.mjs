@@ -173,7 +173,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ""}
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/styles.css?v=${CSS_V}">
 ${identity ? '<script src="https://identity.netlify.com/v1/netlify-identity-widget.js" defer></script>' : ""}
 ${ld}
@@ -265,6 +265,13 @@ const newsItem = (n) => `<article class="news-item">
   ${n.draft ? '<p class="draft-note">Draft: hidden when draft content is switched off</p>' : ""}
 </article>`;
 
+const indicators = (title = "Market at a glance") => (S.indicators || []).length ? `<section class="indicators patterned" aria-labelledby="ind-h">
+  <div class="wrap">
+    <div class="ind-head"><h2 id="ind-h">${esc(title)}</h2><p>Key Nigerian market figures, with the date and source of each.</p></div>
+    <dl class="ind-list">${S.indicators.map((i) => `<div class="ind"><dt>${esc(i.label)}</dt><dd class="ind-value">${esc(i.value)}</dd><dd class="ind-meta">${esc(i.asOf)}${i.url ? `, <a href="${esc(i.url)}" rel="noopener">${esc(i.source)}</a>` : i.source ? `, ${esc(i.source)}` : ""}</dd></div>`).join("")}</dl>
+  </div>
+</section>` : "";
+
 const initials = (n) => { const w = n.split(/\s+/).filter(Boolean); return ((w[0] || "")[0] + (w.length > 1 ? w.at(-1)[0] : "")).toUpperCase(); };
 const leaderCard = (l, withBio = false, idPrefix = "") => `<article class="leader${withBio ? "" : " leader-link"}" id="${idPrefix}${l.slug}">
   <span class="leader-media">${l.photo ? `<img class="leader-photo" src="${esc(assetV(l.photo))}" alt="Portrait of ${esc(l.name)}" width="600" height="750" loading="lazy" data-initials="${esc(initials(l.name))}">` : `<span class="leader-initials" aria-hidden="true">${esc(initials(l.name))}</span>`}${withBio ? "" : `<span class="overlay" aria-hidden="true">View profile ${chevron}</span>`}</span>
@@ -341,6 +348,7 @@ ${transactions.length ? `<section class="section">
     <div class="leaders leaders-board">${board().map((l) => leaderCard(l)).join("")}</div>
   </div>
 </section>
+${indicators()}
 ${news.length ? `<section class="section">
   <div class="wrap">
     <div class="section-head"><h2>Latest news</h2><a class="text-link" href="/news/">Newsroom</a></div>
@@ -610,6 +618,7 @@ function buildNews() {
   const c = crumbs([["/", "Home"], ["/news/", "Newsroom"]]);
   const types = [...new Set(news.map((n) => n.type))];
   const body = `${pageHead("Newsroom", "Market updates, appointments and announcements from Treasure Capital & Trusts.", c.html, B("news"))}
+${indicators()}
 <section class="section">
   <div class="wrap">
     ${types.length > 1 ? `<div class="filters" role="group" aria-label="Filter news"><button type="button" class="filter" aria-pressed="true" data-filter="all">All</button>${types.map((k) => `<button type="button" class="filter" aria-pressed="false" data-filter="${esc(k)}">${esc(k)}</button>`).join("")}</div>` : ""}

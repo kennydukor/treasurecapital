@@ -297,6 +297,17 @@ collections:
           - { name: regulatoryStatement, label: Footer regulatory statement, widget: text }
           - { name: companySecretary, label: Company Secretary, widget: string, required: false }
           - { name: patternImage, label: Adire pattern tile, widget: image, hint: "Seamless square tile, white lines on a transparent background (SVG or PNG). Shown faintly on navy sections." }
+          - name: indicators
+            label: Market at a glance
+            widget: list
+            hint: "Shown on the home page and in the Newsroom. Update after each CBN rate decision, inflation release and bond auction."
+            summary: "{{label}}: {{value}} ({{asOf}})"
+            fields:
+              - { name: label, label: Indicator, widget: string }
+              - { name: value, label: Value, widget: string }
+              - { name: asOf, label: As at, widget: string, hint: "For example 24 Nov 2026" }
+              - { name: source, label: Source name, widget: string }
+              - { name: url, label: Source link, widget: string, required: false }
           - name: social
             label: Social links
             widget: object

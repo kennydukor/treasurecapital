@@ -92,5 +92,42 @@
   },
   "seo": {
     "defaultImage": "/assets/og-default.png"
-  }
+  },
+  "indicators": [
+    {
+      "label": "Monetary Policy Rate",
+      "value": "23.00%",
+      "asOf": "24 Nov 2026",
+      "source": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng/Out/2026/CCD/MPC%20Communique%20No%20165%20of%20November%202026.pdf"
+    },
+    {
+      "label": "Headline inflation",
+      "value": "14.06%",
+      "asOf": "Oct 2026",
+      "source": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng/Out/2026/CCD/MPC%20Communique%20No%20165%20of%20November%202026.pdf"
+    },
+    {
+      "label": "External reserves",
+      "value": "US$54.02bn",
+      "asOf": "17 Nov 2026",
+      "source": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng/Out/2026/CCD/MPC%20Communique%20No%20165%20of%20November%202026.pdf"
+    },
+    {
+      "label": "NGX All-Share Index",
+      "value": "240,788.73",
+      "asOf": "4 Dec 2026",
+      "source": "Nairametrics",
+      "url": "https://nairametrics.com/2026/12/04/ngx-adds-n4-25-trillion-in-single-day-to-hit-all-time-high-of-n233-92-trillion-market-cap/"
+    },
+    {
+      "label": "FGN bond stop rates",
+      "value": "16.89–16.99%",
+      "asOf": "16 Nov 2026 auction",
+      "source": "Nairametrics, DMO results",
+      "url": "https://nairametrics.com/?p=556277"
+    }
+  ]
 }
