@@ -1,9 +1,12 @@
 {
   "name": "Manz Terna Denga",
   "role": "Chairman",
+  "teams": [
+    "Board"
+  ],
   "order": 1,
-  "photo": "/assets/placeholders/portrait-md.svg",
-  "summary": "Manz is Chief Executive of Edenbul Limited and previously led Heirs Holdings Capital. He spent five years in senior roles at United Bank for Africa, including Group Treasurer and Regional CEO.",
-  "bio": "Manz is Chief Executive of Edenbul Limited, where he leads project development and execution. Before that he was Chief Executive of Heirs Holdings Capital, the private equity arm of Heirs Holdings, and a senior consultant and interim regional chief executive at Edenbul Group, leading expansion in East Africa.\n\nFrom 2005 to 2010 he held senior roles at United Bank for Africa PLC, including Group Treasurer, Deputy Group Chief Credit Officer, Regional CEO and Managing Director, and helped establish UBA's operations in several African markets. He was earlier Deputy General Manager at Standard Trust Bank and worked at Citibank.\n\nManz holds an MBA in Marketing and a BSc in Accounting from the University of Calabar, and has completed the Advanced Management Program at Harvard Business School.",
+  "photo": "https://res.cloudinary.com/kenechi-dukor/image/upload/v1702853766/ceo_unr9t8.png",
+  "summary": "",
+  "bio": "",
   "linkedin": ""
 }

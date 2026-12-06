@@ -12,7 +12,7 @@
   ],
   "mapUrl": "https://www.google.com/maps/search/?api=1&query=55G+Adebisi+Omotola+Close+Victoria+Island+Lagos",
   "phone": "+234 803 405 0417",
-  "email": "enquiries@treasurecapitalng.com",
+  "email": "info@treasurecapitalng.com",
   "officeHours": "Monday to Friday, 8am to 5pm (WAT)",
   "linkedin": "",
   "licences": [
@@ -48,5 +48,26 @@
       "text": "After closing we stay involved for reporting, compliance and the next decision."
     }
   ],
-  "showDraftContent": true
+  "showDraftContent": true,
+  "companySecretary": "Akinwunmi Oyewo & Co.",
+  "banners": {
+    "about": {
+      "image": "/assets/uploads/meeting-room.jpg"
+    },
+    "leadership": {
+      "image": "/assets/uploads/insight-facade.jpg"
+    },
+    "services": {
+      "image": "/assets/uploads/hero-skyline-dusk.jpg"
+    },
+    "transactions": {
+      "image": "/assets/uploads/insight-offer-document.jpg"
+    },
+    "insights": {
+      "image": "/assets/uploads/insight-bridge-dawn.jpg"
+    },
+    "contact": {
+      "image": "/assets/uploads/meeting-room.jpg"
+    }
+  }
 }

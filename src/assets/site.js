@@ -48,6 +48,18 @@
     el.addEventListener("change", function () { if (el.checkValidity()) clear(); });
   });
 
+  // A portrait that fails to load shows the person's initials instead of a broken image
+  function toInitials(img) {
+    var s = document.createElement("span");
+    s.className = "leader-initials"; s.setAttribute("aria-hidden", "true");
+    s.textContent = img.getAttribute("data-initials") || "";
+    img.replaceWith(s);
+  }
+  document.querySelectorAll("img[data-initials]").forEach(function (img) {
+    if (img.complete && img.naturalWidth === 0) toInitials(img);
+    else img.addEventListener("error", function () { toInitials(img); });
+  });
+
   // Pre-select the service when arriving from a service page
   var select = document.getElementById("f-area");
   if (select) {

@@ -114,7 +114,7 @@ function footer() {
       </div>
       <div>
         <h2 class="footer-h">Firm</h2>
-        <ul><li><a href="/about/">About</a></li><li><a href="/about/leadership/">Leadership</a></li>${transactions.length ? '<li><a href="/transactions/">Transactions</a></li>' : ""}<li><a href="/insights/">Insights</a></li><li><a href="/careers/">Careers</a></li></ul>
+        <ul><li><a href="/about/">About</a></li><li><a href="/about/leadership/">Board and management</a></li>${transactions.length ? '<li><a href="/transactions/">Transactions</a></li>' : ""}<li><a href="/insights/">Insights</a></li><li><a href="/careers/">Careers</a></li></ul>
       </div>
       <div>
         <h2 class="footer-h">Services</h2>
@@ -188,9 +188,10 @@ const crumbs = (items) => {
   return { html, ld };
 };
 
-const pageHead = (title, intro = "", crumbHtml = "") => `<section class="page-head">
-  <div class="wrap">${crumbHtml}<h1>${esc(title)}</h1>${intro ? `<p class="lead">${esc(intro)}</p>` : ""}</div>
+const pageHead = (title, intro = "", crumbHtml = "", banner = "") => `<section class="page-head${banner ? " page-banner" : ""}">
+  ${banner ? `<img class="banner-photo" src="${esc(banner)}" alt="" width="1600" height="900" fetchpriority="high">` : ""}<div class="wrap">${crumbHtml}<h1>${esc(title)}</h1>${intro ? `<p class="lead">${esc(intro)}</p>` : ""}</div>
 </section>`;
+const B = (k) => S.banners?.[k]?.image || "";
 
 const licencePanel = () => `<section class="licences" aria-labelledby="licences-h">
   <div class="wrap licences-inner">
@@ -217,7 +218,7 @@ const tombstone = (t) => `<article class="tombstone">
   ${t.sample ? '<p class="sample">Sample entry, replace before launch</p>' : ""}
   <p class="ts-issuer">${esc(t.issuer)}</p>
   <p class="ts-instrument">${esc(t.instrument)}</p>
-  <p class="ts-size">${esc(t.size)}</p>
+  ${t.size ? `<p class="ts-size">${esc(t.size)}</p>` : ""}
   <p class="ts-role">${esc(t.role)}</p>
   <p class="ts-year">${esc(t.year)}</p>
 </article>`;
@@ -232,12 +233,15 @@ const insightItem = (a) => `<article class="insight">
   <p class="insight-date"><time datetime="${a.date}">${fmtDate(a.date)}</time></p>
 </article>`;
 
-const leaderCard = (l, withBio = false) => `<article class="leader${withBio ? "" : " leader-link"}" id="${l.slug}">
-  <span class="leader-media"><img class="leader-photo" src="${esc(l.photo)}" alt="Portrait of ${esc(l.name)}" width="600" height="720" loading="lazy">${withBio ? "" : `<span class="overlay" aria-hidden="true">Read biography ${chevron}</span>`}</span>
-  <h3>${withBio ? esc(l.name) : `<a href="/about/leadership/#${l.slug}">${esc(l.name)}</a>`}</h3>
-  <p class="leader-role">${esc(l.role)}</p>
-  ${withBio ? `<p>${esc(l.summary)}</p><details><summary>Full biography</summary>${md(l.bio)}</details>${l.linkedin ? `<p><a href="${esc(l.linkedin)}" rel="noopener">LinkedIn profile</a></p>` : ""}` : ""}
+const initials = (n) => { const w = n.split(/\s+/).filter(Boolean); return ((w[0] || "")[0] + (w.length > 1 ? w.at(-1)[0] : "")).toUpperCase(); };
+const leaderCard = (l, withBio = false, idPrefix = "") => `<article class="leader${withBio ? "" : " leader-link"}" id="${idPrefix}${l.slug}">
+  <span class="leader-media">${l.photo ? `<img class="leader-photo" src="${esc(l.photo)}" alt="Portrait of ${esc(l.name)}" width="600" height="750" loading="lazy" data-initials="${esc(initials(l.name))}">` : `<span class="leader-initials" aria-hidden="true">${esc(initials(l.name))}</span>`}${withBio ? "" : `<span class="overlay" aria-hidden="true">View profile ${chevron}</span>`}</span>
+  <h3>${withBio ? esc(l.name) : `<a href="/about/leadership/#board-${l.slug}">${esc(l.name)}</a>`}</h3>
+  <p class="leader-role${/^\[/.test(l.role) ? " is-draft" : ""}">${esc(l.role)}</p>
+  ${withBio && l.summary ? `<p class="leader-summary">${esc(l.summary)}</p>` : ""}${withBio && l.bio ? `<details><summary>Full biography</summary>${md(l.bio)}</details>` : ""}${withBio && l.linkedin ? `<p><a href="${esc(l.linkedin)}" rel="noopener">LinkedIn profile</a></p>` : ""}
 </article>`;
+const board = () => leaders.filter((l) => (l.teams || []).includes("Board"));
+const management = () => leaders.filter((l) => (l.teams || []).includes("Management"));
 
 const closing = () => `<section class="closing${home.closingImage ? " has-photo" : ""}">
   ${home.closingImage ? `<img class="closing-photo" src="${esc(home.closingImage)}" alt="" width="1800" height="1200" loading="lazy">` : ""}
@@ -293,10 +297,18 @@ ${transactions.length ? `<section class="section">
     <ul class="audience">${home.audiences.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
   </div>
 </section>
+<section class="feature">
+  <div class="feature-media"><img src="${esc(about.image)}" alt="${esc(about.imageAlt)}" width="1800" height="1200" loading="lazy"></div>
+  <div class="feature-panel">
+    <h2>How we work</h2>
+    <ul class="feature-list">${about.principles.map((p) => `<li><strong>${esc(p.title)}</strong> ${esc(p.text)}</li>`).join("")}</ul>
+    <a class="btn btn-light" href="/about/">About the firm</a>
+  </div>
+</section>
 <section class="section">
   <div class="wrap">
-    <div class="section-head"><h2>Leadership</h2><a class="text-link" href="/about/leadership/">Meet the board</a></div>
-    <div class="leaders">${leaders.map((l) => leaderCard(l)).join("")}</div>
+    <div class="section-head"><h2>Board of Directors</h2><a class="text-link" href="/about/leadership/">Board and management</a></div>
+    <div class="leaders leaders-board">${board().map((l) => leaderCard(l)).join("")}</div>
   </div>
 </section>
 ${feature ? `<section class="section section-tint">
@@ -314,7 +326,7 @@ ${closing()}`;
 
 function buildAbout() {
   const c = crumbs([["/", "Home"], ["/about/", "About"]]);
-  const body = `${pageHead(about.title, about.intro, c.html)}
+  const body = `${pageHead(about.title, about.intro, c.html, B("about"))}
 <section class="section">
   <div class="wrap about-grid">
     <div class="prose">${md(about.body)}</div>
@@ -341,8 +353,8 @@ function buildAbout() {
 </section>
 <section class="section section-tint">
   <div class="wrap">
-    <div class="section-head"><h2>Leadership</h2><a class="text-link" href="/about/leadership/">Full biographies</a></div>
-    <div class="leaders">${leaders.map((l) => leaderCard(l)).join("")}</div>
+    <div class="section-head"><h2>Board of Directors</h2><a class="text-link" href="/about/leadership/">Board and management</a></div>
+    <div class="leaders leaders-board">${board().map((l) => leaderCard(l)).join("")}</div>
   </div>
 </section>
 ${closing()}`;
@@ -350,7 +362,7 @@ ${closing()}`;
 }
 
 function buildLeadership() {
-  const c = crumbs([["/", "Home"], ["/about/", "About"], ["/about/leadership/", "Leadership"]]);
+  const c = crumbs([["/", "Home"], ["/about/", "About"], ["/about/leadership/", "Board and management"]]);
   const people = leaders.map((l) => ({
     "@context": "https://schema.org",
     "@type": "Person",
@@ -358,15 +370,27 @@ function buildLeadership() {
     jobTitle: l.role,
     worksFor: { "@type": "Organization", name: S.companyName },
   }));
-  const body = `${pageHead("Leadership", "The board brings together experience in capital markets, bank treasury, credit and financial technology.", c.html)}
-<section class="section"><div class="wrap leaders leaders-full">${leaders.map((l) => leaderCard(l, true)).join("")}</div></section>
+  const body = `${pageHead("Board and management", "The people who govern Treasure Capital and the team that runs it day to day.", c.html, B("leadership"))}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Board of Directors</h2></div>
+    <div class="leaders leaders-board">${board().map((l) => leaderCard(l, true, "board-")).join("")}</div>
+    ${S.companySecretary ? `<p class="secretary"><span>Company Secretary</span> ${esc(S.companySecretary)}</p>` : ""}
+  </div>
+</section>
+<section class="section section-tint">
+  <div class="wrap">
+    <div class="section-head"><h2>Management team</h2></div>
+    <div class="leaders leaders-full">${management().map((l) => leaderCard(l, true)).join("")}</div>
+  </div>
+</section>
 ${closing()}`;
   write(
     "about/leadership/index.html",
     layout({
       urlPath: "/about/leadership/",
-      title: "Leadership | Treasure Capital & Trusts",
-      description: "The directors of Treasure Capital & Trusts Limited: " + leaders.map((l) => `${l.name}, ${l.role}`).join("; ") + ".",
+      title: "Board and management | Treasure Capital & Trusts",
+      description: "Board of Directors and management team of Treasure Capital & Trusts Limited, Lagos.",
       body,
       jsonld: [c.ld, ...people],
     })
@@ -375,7 +399,7 @@ ${closing()}`;
 
 function buildServices() {
   const c = crumbs([["/", "Home"], ["/services/", "Services"]]);
-  const body = `${pageHead("Our services", "Financial and transaction services for organisations raising capital, structuring transactions or making investment decisions.", c.html)}
+  const body = `${pageHead("Our services", "Financial and transaction services for organisations raising capital, structuring transactions or making investment decisions.", c.html, B("services"))}
 <section class="section">
   <div class="wrap">${serviceIndex()}</div>
 </section>
@@ -403,7 +427,7 @@ ${closing()}`;
       provider: { "@type": "FinancialService", name: S.companyName, url: SITE + "/" },
       areaServed: "NG",
     };
-    const body = `${pageHead(s.title, s.summary, cs.html).replace("</div>\n</section>", `<p class="head-cta"><a class="btn" href="/contact/?service=${s.slug}">Discuss this service</a></p></div>\n</section>`)}
+    const body = `${pageHead(s.title, s.summary, cs.html, s.banner || "").replace("</div>\n</section>", `<p class="head-cta"><a class="btn" href="/contact/?service=${s.slug}">Discuss this service</a></p></div>\n</section>`)}
 <section class="section">
   <div class="wrap service-grid">
     <div class="prose">
@@ -437,7 +461,7 @@ ${closing()}`;
 function buildTransactions() {
   const c = crumbs([["/", "Home"], ["/transactions/", "Transactions"]]);
   const cats = [...new Set(transactions.map((t) => t.category))];
-  const body = `${pageHead("Transactions", "A selection of mandates we have advised on or managed. Some clients are described rather than named, at their request.", c.html)}
+  const body = `${pageHead("Transactions", "A selection of mandates we have advised on or managed. Some clients are described rather than named, at their request.", c.html, B("transactions"))}
 <section class="section">
   <div class="wrap">
     <div class="filters" role="group" aria-label="Filter transactions">
@@ -463,7 +487,7 @@ ${closing()}`;
 function buildInsights() {
   const c = crumbs([["/", "Home"], ["/insights/", "Insights"]]);
   const topics = [...new Set(insights.map((i) => i.topic))];
-  const body = `${pageHead("Insights", "Commentary on Nigerian capital markets, corporate finance, investment markets, regulation and the economy, and what developments mean for decision makers.", c.html)}
+  const body = `${pageHead("Insights", "Commentary on Nigerian capital markets, corporate finance, investment markets, regulation and the economy, and what developments mean for decision makers.", c.html, B("insights"))}
 <section class="section">
   <div class="wrap">
     <div class="filters" role="group" aria-label="Filter by topic">
@@ -528,7 +552,7 @@ ${closing()}`;
 
 function buildContact() {
   const c = crumbs([["/", "Home"], ["/contact/", "Contact"]]);
-  const body = `${pageHead("Let's discuss your requirements", "Whether you are considering a capital raise, evaluating a transaction or need support with an investment matter, tell us about it and we will arrange an initial discussion.", c.html)}
+  const body = `${pageHead("Let's discuss your requirements", "Whether you are considering a capital raise, evaluating a transaction or need support with an investment matter, tell us about it and we will arrange an initial discussion.", c.html, B("contact"))}
 <section class="section">
   <div class="wrap contact-grid">
     <form class="enquiry" name="enquiry" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="bot-field">

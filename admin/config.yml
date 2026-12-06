@@ -57,7 +57,6 @@ collections:
         label: Category
         widget: select
         options: ["Capital raising", "Corporate finance", "Investment advisory"]
-      - { name: size, label: Size, widget: string, hint: "For example ₦25 billion" }
       - { name: year, label: Year, widget: string }
       - { name: role, label: Our role, widget: string }
       - { name: order, label: Display order, widget: number, value_type: int, default: 10 }
@@ -86,6 +85,7 @@ collections:
         widget: list
         field: { name: item, label: Item, widget: string }
       - { name: note, label: Note (optional), widget: text, required: false }
+      - { name: banner, label: Banner photo, widget: image, required: false, hint: "Wide photo behind the page title, at least 1600 × 900 pixels." }
       - name: whoFor
         label: Who it is for
         widget: list
@@ -100,7 +100,7 @@ collections:
 
   # ------------------------------------------------------------ Leadership
   - name: leadership
-    label: Leadership
+    label: Board and management
     label_singular: Person
     folder: content/leadership
     format: json
@@ -111,10 +111,11 @@ collections:
     fields:
       - { name: name, label: Name, widget: string }
       - { name: role, label: Role, widget: string }
+      - { name: teams, label: Appears under, widget: select, multiple: true, options: ["Board", "Management"], hint: "Choose both for someone who sits on the board and the management team." }
       - { name: order, label: Display order, widget: number, value_type: int }
-      - { name: photo, label: Portrait, widget: image, hint: "Portrait 5:6, at least 600 × 720 pixels, same background for everyone." }
-      - { name: summary, label: Short biography (40 to 60 words), widget: text }
-      - { name: bio, label: Full biography, widget: markdown }
+      - { name: photo, label: Portrait, widget: image, required: false, hint: "Head-and-shoulders, at least 600 × 750 pixels. Photos show in black and white on the site, so different backgrounds still match. Leave empty to show initials." }
+      - { name: summary, label: Short biography (40 to 60 words), widget: text, required: false }
+      - { name: bio, label: Full biography, widget: markdown, required: false }
       - { name: linkedin, label: LinkedIn URL, widget: string, required: false }
 
   # ------------------------------------------------------------ Pages
@@ -137,7 +138,7 @@ collections:
             widget: list
             max: 4
             fields:
-              - { name: value, label: Figure, widget: string, hint: "For example 2009, ₦45bn or 28" }
+              - { name: value, label: Figure, widget: string, hint: "For example 2009 or 28. Do not publish transaction values." }
               - { name: label, label: What it measures, widget: string }
               - { name: draft, label: Still to be confirmed, widget: boolean, default: false, required: false }
           - { name: statement, label: Statement under the figures, widget: text }
@@ -215,6 +216,18 @@ collections:
               - { name: date, label: Date registered, widget: string, required: false }
               - { name: registerUrl, label: Link to public register, widget: string, required: false }
           - { name: regulatoryStatement, label: Footer regulatory statement, widget: text }
+          - { name: companySecretary, label: Company Secretary, widget: string, required: false }
+          - name: banners
+            label: Page banner photos
+            widget: object
+            hint: "Wide photos behind page titles, at least 1600 × 900 pixels."
+            fields:
+              - { name: about, label: About, widget: object, fields: [{ name: image, label: Photo, widget: image, required: false }] }
+              - { name: leadership, label: Board and management, widget: object, fields: [{ name: image, label: Photo, widget: image, required: false }] }
+              - { name: services, label: Services, widget: object, fields: [{ name: image, label: Photo, widget: image, required: false }] }
+              - { name: transactions, label: Transactions, widget: object, fields: [{ name: image, label: Photo, widget: image, required: false }] }
+              - { name: insights, label: Insights, widget: object, fields: [{ name: image, label: Photo, widget: image, required: false }] }
+              - { name: contact, label: Contact, widget: object, fields: [{ name: image, label: Photo, widget: image, required: false }] }
           - name: engagementSteps
             label: How an engagement runs
             widget: list

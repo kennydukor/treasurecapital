@@ -40,8 +40,8 @@ While **Settings → Show draft content** is on, sample transactions and unconfi
 - [ ] Track record figures on the home page (Pages → Home page → Track record figures): value of offers and transactions advised, and number of mandates. Untick **Still to be confirmed** on each.
 - [ ] Licence and registration numbers (Settings → Licences)
 - [ ] The six sample transactions. The build prints a warning while any remain.
-- [ ] Portraits (`src/assets/placeholders/portrait-*.svg`) and the hero and office images. Upload real photos in the CMS.
-- [ ] Shared enquiries email address (currently `enquiries@treasurecapitalng.com`, which must exist)
+- [ ] Portrait of Simon Ogbe-Ogboyi, and Akinola Damilare's job title (Leadership)
+- [ ] Confirm the enquiries email (currently `info@treasurecapitalng.com`, from the company letterhead)
 - [ ] LinkedIn links for the company and the directors
 - [ ] Legal review of the Privacy notice and Disclaimer, then clear their draft notes
 - [ ] Review the three starter Insights articles, then publish or replace them
