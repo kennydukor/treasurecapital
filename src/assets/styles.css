@@ -557,3 +557,11 @@ input:user-invalid, select:user-invalid, textarea:user-invalid { border-color: #
   .utility-inner > span:first-child { display: none; }
   .utility-right { width: 100%; justify-content: space-between; gap: 16px; white-space: nowrap; }
 }
+
+/* Video hero: let the skyline show; keep the text side dark enough to read */
+.hero-full.has-video::before { background:
+  linear-gradient(90deg, rgba(7,28,49,0.88) 0%, rgba(7,28,49,0.62) 42%, rgba(7,28,49,0.12) 78%, rgba(7,28,49,0.05) 100%),
+  linear-gradient(0deg, rgba(7,28,49,0.55) 0%, rgba(7,28,49,0) 40%),
+  linear-gradient(180deg, rgba(7,28,49,0.55) 0%, rgba(7,28,49,0) 18%); }
+@media (min-width: 901px) { .hero-full.has-video .hero-video, .hero-full.has-video .hero-photo { top: 60px; height: calc(100% - 60px); } .hero-full.has-video { background: #1c2b3d; } }
+@media (max-width: 640px) { .hero-full.has-video::before { background: linear-gradient(0deg, rgba(7,28,49,0.95) 0%, rgba(7,28,49,0.78) 50%, rgba(7,28,49,0.2) 100%); } .hero-full.has-video .hero-video, .hero-full.has-video .hero-photo { object-position: 50% 0; } }

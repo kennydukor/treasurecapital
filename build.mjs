@@ -296,8 +296,8 @@ const trackRecord = () => {
 // ---------------------------------------------------------------- pages
 function buildHome() {
   const [feature, ...others] = insights;
-  const body = `<section class="hero hero-full">
-  <img class="hero-photo" src="${esc(assetV(home.heroImage))}" alt="${esc(home.heroImageAlt)}" width="1600" height="1600" fetchpriority="high">
+  const body = `<section class="hero hero-full${home.heroVideo ? " has-video" : ""}">
+  <img class="hero-photo" src="${esc(assetV(home.heroImage))}" alt="${esc(home.heroImageAlt)}" width="1280" height="704" fetchpriority="high">
   ${home.heroVideo ? `<video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="${esc(assetV(home.heroImage))}" aria-hidden="true"><source src="${esc(assetV(home.heroVideo))}" type="video/mp4"></video>` : ""}
   <div class="wrap hero-content">
     <h1>${home.heroTitle.split(/(?<=\.)\s+/).map((t) => `<span class="line">${esc(t)}</span>`).join(" ")}</h1>
