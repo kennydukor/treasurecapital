@@ -53,6 +53,13 @@ const GROUPS = [...new Set(services.map((s) => s.group))];
 const SITE = S.siteUrl.replace(/\/$/, "");
 const ver = (f) => crypto.createHash("md5").update(fs.readFileSync(path.join(ROOT, "src", "assets", f))).digest("hex").slice(0, 8);
 const CSS_V = ver("styles.css"), JS_V = ver("site.js");
+// Local images get a content version in their URL, so a replaced photo with the same file name is never served stale
+const assetV = (u) => {
+  if (!u || !u.startsWith("/assets/")) return u;
+  const f = path.join(ROOT, "src", u.split("?")[0]);
+  if (!fs.existsSync(f)) return u;
+  return u + "?v=" + crypto.createHash("md5").update(fs.readFileSync(f)).digest("hex").slice(0, 8);
+};
 const YEAR = new Date().getFullYear();
 const sitemap = [];
 
@@ -189,7 +196,7 @@ const crumbs = (items) => {
 };
 
 const pageHead = (title, intro = "", crumbHtml = "", banner = "") => `<section class="page-head${banner ? " page-banner" : ""}">
-  ${banner ? `<img class="banner-photo" src="${esc(banner)}" alt="" width="1600" height="900" fetchpriority="high">` : ""}<div class="wrap">${crumbHtml}<h1>${esc(title)}</h1>${intro ? `<p class="lead">${esc(intro)}</p>` : ""}</div>
+  ${banner ? `<img class="banner-photo" src="${esc(assetV(banner))}" alt="" width="1600" height="900" fetchpriority="high">` : ""}<div class="wrap">${crumbHtml}<h1>${esc(title)}</h1>${intro ? `<p class="lead">${esc(intro)}</p>` : ""}</div>
 </section>`;
 const B = (k) => S.banners?.[k]?.image || "";
 
@@ -225,7 +232,7 @@ const tombstone = (t) => `<article class="tombstone">
 
 const insightItem = (a) => `<article class="insight">
   <a class="insight-link" href="/insights/${a.slug}/">
-    <span class="insight-media"><img src="${esc(a.image)}" alt="" width="1200" height="675" loading="lazy"><span class="overlay" aria-hidden="true">Read article ${chevron}</span></span>
+    <span class="insight-media"><img src="${esc(assetV(a.image))}" alt="" width="1200" height="675" loading="lazy"><span class="overlay" aria-hidden="true">Read article ${chevron}</span></span>
     <span class="insight-topic">${esc(a.topic)}</span>
     <h3>${esc(a.title)}</h3>
   </a>
@@ -235,7 +242,7 @@ const insightItem = (a) => `<article class="insight">
 
 const initials = (n) => { const w = n.split(/\s+/).filter(Boolean); return ((w[0] || "")[0] + (w.length > 1 ? w.at(-1)[0] : "")).toUpperCase(); };
 const leaderCard = (l, withBio = false, idPrefix = "") => `<article class="leader${withBio ? "" : " leader-link"}" id="${idPrefix}${l.slug}">
-  <span class="leader-media">${l.photo ? `<img class="leader-photo" src="${esc(l.photo)}" alt="Portrait of ${esc(l.name)}" width="600" height="750" loading="lazy" data-initials="${esc(initials(l.name))}">` : `<span class="leader-initials" aria-hidden="true">${esc(initials(l.name))}</span>`}${withBio ? "" : `<span class="overlay" aria-hidden="true">View profile ${chevron}</span>`}</span>
+  <span class="leader-media">${l.photo ? `<img class="leader-photo" src="${esc(assetV(l.photo))}" alt="Portrait of ${esc(l.name)}" width="600" height="750" loading="lazy" data-initials="${esc(initials(l.name))}">` : `<span class="leader-initials" aria-hidden="true">${esc(initials(l.name))}</span>`}${withBio ? "" : `<span class="overlay" aria-hidden="true">View profile ${chevron}</span>`}</span>
   <h3>${withBio ? esc(l.name) : `<a href="/about/leadership/#board-${l.slug}">${esc(l.name)}</a>`}</h3>
   <p class="leader-role${/^\[/.test(l.role) ? " is-draft" : ""}">${esc(l.role)}</p>
   ${withBio && l.summary ? `<p class="leader-summary">${esc(l.summary)}</p>` : ""}${withBio && l.bio ? `<details><summary>Full biography</summary>${md(l.bio)}</details>` : ""}${withBio && l.linkedin ? `<p><a href="${esc(l.linkedin)}" rel="noopener">LinkedIn profile</a></p>` : ""}
@@ -244,7 +251,7 @@ const board = () => leaders.filter((l) => (l.teams || []).includes("Board"));
 const management = () => leaders.filter((l) => (l.teams || []).includes("Management"));
 
 const closing = () => `<section class="closing${home.closingImage ? " has-photo" : ""}">
-  ${home.closingImage ? `<img class="closing-photo" src="${esc(home.closingImage)}" alt="" width="1800" height="1200" loading="lazy">` : ""}
+  ${home.closingImage ? `<img class="closing-photo" src="${esc(assetV(home.closingImage))}" alt="" width="1800" height="1200" loading="lazy">` : ""}
   <div class="wrap closing-inner">
     <h2>${esc(home.closingTitle)}</h2>
     <p>${esc(home.closingText)}</p>
@@ -265,7 +272,7 @@ const trackRecord = () => {
 function buildHome() {
   const [feature, ...others] = insights;
   const body = `<section class="hero hero-full">
-  <img class="hero-photo" src="${esc(home.heroImage)}" alt="${esc(home.heroImageAlt)}" width="1600" height="1600" fetchpriority="high">
+  <img class="hero-photo" src="${esc(assetV(home.heroImage))}" alt="${esc(home.heroImageAlt)}" width="1600" height="1600" fetchpriority="high">
   <div class="wrap hero-content">
     <h1>${home.heroTitle.split(/(?<=\.)\s+/).map((t) => `<span class="line">${esc(t)}</span>`).join(" ")}</h1>
     <p>${esc(home.heroText)}</p>
@@ -298,7 +305,7 @@ ${transactions.length ? `<section class="section">
   </div>
 </section>
 <section class="feature">
-  <div class="feature-media"><img src="${esc(about.image)}" alt="${esc(about.imageAlt)}" width="1800" height="1200" loading="lazy"></div>
+  <div class="feature-media"><img src="${esc(assetV(about.image))}" alt="${esc(about.imageAlt)}" width="1800" height="1200" loading="lazy"></div>
   <div class="feature-panel">
     <h2>How we work</h2>
     <ul class="feature-list">${about.principles.map((p) => `<li><strong>${esc(p.title)}</strong> ${esc(p.text)}</li>`).join("")}</ul>
@@ -330,7 +337,7 @@ function buildAbout() {
 <section class="section">
   <div class="wrap about-grid">
     <div class="prose">${md(about.body)}</div>
-    <figure class="photo-figure"><img src="${esc(about.image)}" alt="${esc(about.imageAlt)}" width="1200" height="800" loading="lazy"></figure>
+    <figure class="photo-figure"><img src="${esc(assetV(about.image))}" alt="${esc(about.imageAlt)}" width="1200" height="800" loading="lazy"></figure>
   </div>
 </section>
 <section class="section section-tint">
@@ -541,7 +548,7 @@ function buildInsights() {
       <p class="byline">${esc(a.author)}, <time datetime="${a.date}">${fmtDate(a.date)}</time>. ${a.readingMinutes || 3} minute read.</p>
     </div>
   </header>
-  <div class="wrap narrow"><img class="article-image" src="${esc(a.image)}" alt="" width="1200" height="675"></div>
+  <div class="wrap narrow"><img class="article-image" src="${esc(assetV(a.image))}" alt="" width="1200" height="675"></div>
   <div class="wrap narrow prose article-body">${md(a.body)}</div>
 </article>
 ${more.length ? `<section class="section section-tint"><div class="wrap"><div class="section-head"><h2>More insights</h2></div><div class="insights">${more.map(insightItem).join("")}</div></div></section>` : ""}
