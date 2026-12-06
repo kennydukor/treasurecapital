@@ -682,3 +682,11 @@ h2 { font-size: clamp(1.7rem, 2.6vw, 2.25rem); line-height: 1.12; }
 .insight-media img, .news-media img { object-fit: cover; }
 .insight-media img { aspect-ratio: 16 / 9; width: 100%; height: auto; background: #e7eaee; }
 .news-media img { aspect-ratio: 4 / 3; width: 100%; height: auto; background: #e7eaee; }
+
+/* Phone: on the leadership page, board cards carry bios too; the summary and full biography run under the photo row at full width */
+@media (max-width: 640px) {
+  .leader:has(> details), .leader:has(> .leader-summary) { align-items: start; }
+  .leader:has(> details) h3, .leader:has(> .leader-summary) h3 { align-self: end; }
+  .leader > .leader-summary, .leader > details, .leader > p:not(.leader-role) { grid-column: 1 / -1; margin-top: 12px; }
+  .section-head + .leaders { border-top: 0; }
+}
