@@ -113,7 +113,7 @@ collections:
       - { name: role, label: Role, widget: string }
       - { name: teams, label: Appears under, widget: select, multiple: true, options: ["Board", "Management"], hint: "Choose both for someone who sits on the board and the management team." }
       - { name: order, label: Display order, widget: number, value_type: int }
-      - { name: photo, label: Portrait, widget: image, required: false, hint: "Head-and-shoulders, at least 600 × 750 pixels. Photos show in black and white on the site, so different backgrounds still match. Leave empty to show initials." }
+      - { name: photo, label: Portrait, widget: image, required: false, hint: "Head-and-shoulders, at least 600 × 750 pixels. Use the same plain grey studio backdrop as the other portraits. Leave empty to show initials." }
       - { name: summary, label: Short biography (40 to 60 words), widget: text, required: false }
       - { name: bio, label: Full biography, widget: markdown, required: false }
       - { name: linkedin, label: LinkedIn URL, widget: string, required: false }

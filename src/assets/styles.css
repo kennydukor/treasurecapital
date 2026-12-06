@@ -430,9 +430,9 @@ input:user-invalid, select:user-invalid, textarea:user-invalid { border-color: #
 @media (max-width: 900px) { .feature { grid-template-columns: 1fr; } .feature-media { min-height: 260px; } }
 
 /* ---------- board and management */
-.leader-photo { aspect-ratio: 4 / 5; object-position: 50% 15%; filter: grayscale(1) contrast(1.05); }
+.leader-photo { aspect-ratio: 4 / 5; object-position: 50% 15%; }
 .leader-initials { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 5; width: 100%;
-  font-family: var(--serif); font-size: clamp(2.4rem, 4vw, 3.4rem); color: var(--navy); background: #dfe5eb; }
+  font-family: var(--serif); font-size: clamp(2.4rem, 4vw, 3.4rem); color: #fff; background: radial-gradient(circle at 50% 35%, #b4b8be 0%, #8a9099 70%, #7a8089 100%); }
 .leaders-board { grid-template-columns: repeat(4, 1fr); }
 .leader-role.is-draft { color: #8a5a00; }
 .leader-summary { color: var(--ink); }
