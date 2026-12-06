@@ -453,7 +453,7 @@ input:user-invalid, select:user-invalid, textarea:user-invalid { border-color: #
 
 .patterned { position: relative; isolation: isolate; }
 .patterned::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background-image: var(--pattern); background-size: 168px; background-repeat: repeat; opacity: 0.07; }
+  background-image: var(--pattern); background-size: 264px auto; background-repeat: repeat; opacity: 0.08; }
 .patterned > * { position: relative; z-index: 1; }
 .closing.patterned > .closing-photo { position: absolute; z-index: -2; }
 .utility { position: relative; }
@@ -565,3 +565,35 @@ input:user-invalid, select:user-invalid, textarea:user-invalid { border-color: #
   linear-gradient(180deg, rgba(7,28,49,0.55) 0%, rgba(7,28,49,0) 18%); }
 @media (min-width: 901px) { .hero-full.has-video .hero-video, .hero-full.has-video .hero-photo { top: 60px; height: calc(100% - 60px); } .hero-full.has-video { background: #1c2b3d; } }
 @media (max-width: 640px) { .hero-full.has-video::before { background: linear-gradient(0deg, rgba(7,28,49,0.95) 0%, rgba(7,28,49,0.78) 50%, rgba(7,28,49,0.2) 100%); } .hero-full.has-video .hero-video, .hero-full.has-video .hero-photo { object-position: 50% 0; } }
+
+/* =========================================================================
+   Type scale, tightened (Dec 2026)
+   Menu 15px; one size for menu and Contact; header 72px.
+   Titles: hero up to 80px, inner pages up to 60px, articles up to 48px,
+   section headings up to 42px. Body 17px, prose 17.6px, lead up to 19px.
+   ========================================================================= */
+.utility { font-size: 0.8125rem; }
+.header-inner { min-height: 72px; }
+.brand-name { font-size: 1.25rem; }
+.brand .mark { width: 36px; height: 36px; }
+.site-nav ul { gap: 30px; }
+.site-nav a:not(.btn) { font-size: 0.9375rem; font-weight: 500; letter-spacing: 0.01em; }
+.site-nav .btn-small { font-size: 0.9375rem; min-height: 40px; padding: 8px 20px; }
+@media (max-width: 900px) { .header-inner { min-height: 64px; } .brand-name { font-size: 1.08rem; } .site-nav li a:not(.btn) { font-size: 1.4rem; } }
+
+h1 { font-size: clamp(2.3rem, 4.2vw, 3.75rem); }
+h2 { font-size: clamp(1.8rem, 2.9vw, 2.6rem); }
+.hero-full h1 { font-size: clamp(2.5rem, 5.4vw, 5rem); }
+.article h1 { font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.12; max-width: 22ch; }
+.statement { font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
+.lead { font-size: clamp(1.08rem, 1.3vw, 1.2rem); }
+.closing h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
+.svc-name { font-size: clamp(1.4rem, 2vw, 1.75rem); }
+.track-item dd { font-size: clamp(2rem, 3.2vw, 2.8rem); }
+
+/* tables inside articles */
+.prose table { width: 100%; border-collapse: collapse; margin: 24px 0 32px; font-size: 1rem; border-top: 1px solid var(--ink); }
+.prose th, .prose td { text-align: left; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose th { font-weight: 600; color: var(--navy); }
+.prose td:not(:first-child), .prose th:not(:first-child) { white-space: nowrap; }
+@media (max-width: 600px) { .prose table { display: block; overflow-x: auto; } }

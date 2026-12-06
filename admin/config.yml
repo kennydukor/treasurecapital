@@ -54,7 +54,7 @@ collections:
     fields:
       - { name: title, label: Headline, widget: string }
       - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DD", date_format: "D MMMM YYYY", time_format: false }
-      - { name: type, label: Type, widget: select, options: ["Appointment", "Mandate", "Announcement", "Regulatory notice", "Event"] }
+      - { name: type, label: Type, widget: select, options: ["Market update", "Appointment", "Mandate", "Announcement", "Regulatory notice", "Event"] }
       - { name: image, label: Photo, widget: image, required: false }
       - { name: summary, label: Summary, widget: text }
       - { name: body, label: Story, widget: markdown }

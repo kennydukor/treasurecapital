@@ -609,7 +609,7 @@ function buildNews() {
   if (!news.length) return;
   const c = crumbs([["/", "Home"], ["/news/", "Newsroom"]]);
   const types = [...new Set(news.map((n) => n.type))];
-  const body = `${pageHead("Newsroom", "Appointments, mandates and announcements from Treasure Capital & Trusts.", c.html, B("news"))}
+  const body = `${pageHead("Newsroom", "Market updates, appointments and announcements from Treasure Capital & Trusts.", c.html, B("news"))}
 <section class="section">
   <div class="wrap">
     ${types.length > 1 ? `<div class="filters" role="group" aria-label="Filter news"><button type="button" class="filter" aria-pressed="true" data-filter="all">All</button>${types.map((k) => `<button type="button" class="filter" aria-pressed="false" data-filter="${esc(k)}">${esc(k)}</button>`).join("")}</div>` : ""}
@@ -617,7 +617,7 @@ function buildNews() {
   </div>
 </section>
 ${closing()}`;
-  write("news/index.html", layout({ urlPath: "/news/", title: "Newsroom | Treasure Capital & Trusts", description: "Appointments, mandates and announcements from Treasure Capital & Trusts Limited, Lagos.", body, jsonld: [c.ld] }));
+  write("news/index.html", layout({ urlPath: "/news/", title: "Newsroom | Treasure Capital & Trusts", description: "Market updates, appointments and announcements from Treasure Capital & Trusts Limited, Lagos.", body, jsonld: [c.ld] }));
   for (const n of news) {
     const cn = crumbs([["/", "Home"], ["/news/", "Newsroom"], [`/news/${n.slug}/`, n.title]]);
     const ld = { "@context": "https://schema.org", "@type": "NewsArticle", headline: n.title, datePublished: n.date, description: n.summary, publisher: { "@type": "Organization", name: S.companyName } };
