@@ -150,7 +150,7 @@ function footer() {
 
 function layout({ urlPath, title, description, body, jsonld = [], ogType = "website", image, noindex = false, identity = false }) {
   const url = SITE + urlPath;
-  const ogImage = image && !image.endsWith(".svg") ? SITE + image : SITE + (S.seo?.defaultImage || "/assets/og-default.png");
+  const ogImage = image && !image.endsWith(".svg") ? (/^https?:/.test(image) ? image : SITE + image) : SITE + (S.seo?.defaultImage || "/assets/og-default.png");
   if (!noindex) sitemap.push(urlPath);
   const ld = [orgLd, ...jsonld].map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n");
   return `<!doctype html>
@@ -170,6 +170,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ""}
 <meta property="og:site_name" content="${esc(S.companyName)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B2A47">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -604,7 +605,7 @@ function buildInsights() {
       <p class="byline">${esc(a.author)}, <time datetime="${a.date}">${fmtDate(a.date)}</time>. ${a.readingMinutes || 3} minute read.</p>
     </div>
   </header>
-  <div class="wrap narrow"><img class="article-image" src="${esc(assetV(a.image))}" alt="" width="1200" height="675"></div>
+  <div class="wrap narrow"><figure class="article-figure"><img class="article-image" src="${esc(assetV(a.image))}" alt="${esc(a.imageAlt || "")}" width="1200" height="675">${a.imageCredit ? `<figcaption>${esc(a.imageCredit)}</figcaption>` : ""}</figure></div>
   <div class="wrap narrow prose article-body">${md(a.body)}</div>
 </article>
 ${more.length ? `<section class="section section-tint"><div class="wrap"><div class="section-head"><h2>More insights</h2></div><div class="insights">${more.map(insightItem).join("")}</div></div></section>` : ""}
@@ -632,6 +633,7 @@ ${closing()}`;
     const ld = { "@context": "https://schema.org", "@type": "NewsArticle", headline: n.title, datePublished: n.date, description: n.summary, publisher: { "@type": "Organization", name: S.companyName } };
     const body = `<article class="article">
   <header class="page-head"><div class="wrap narrow">${cn.html}<p class="article-topic">${esc(n.type)}</p><h1>${esc(n.title)}</h1><p class="lead">${esc(n.summary)}</p><p class="byline"><time datetime="${n.date}">${fmtDate(n.date)}</time></p>${n.draft ? '<p class="draft-note">Draft: hidden when draft content is switched off</p>' : ""}</div></header>
+  ${n.image ? `<div class="wrap narrow"><figure class="article-figure"><img class="article-image" src="${esc(assetV(n.image))}" alt="${esc(n.imageAlt || "")}" width="1200" height="675">${n.imageCredit ? `<figcaption>${esc(n.imageCredit)}</figcaption>` : ""}</figure></div>` : ""}
   <div class="wrap narrow prose article-body">${md(n.body)}</div>
 </article>
 ${closing()}`;

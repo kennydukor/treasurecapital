@@ -35,6 +35,8 @@ collections:
         options: ["Capital markets", "Corporate finance", "Investment markets", "Regulation and policy", "Economic developments"]
       - { name: summary, label: Summary (shown on cards and in Google), widget: text, hint: "One or two sentences, under 160 characters." }
       - { name: image, label: Cover image, widget: image, hint: "1200 × 675 pixels." }
+      - { name: imageAlt, label: Image description, widget: string, required: false }
+      - { name: imageCredit, label: Photo credit, widget: string, required: false, hint: "For example: Photo: Unsplash." }
       - { name: readingMinutes, label: Reading time (minutes), widget: number, default: 3, value_type: int }
       - { name: body, label: Article, widget: markdown }
       - { name: services, label: Related services, widget: relation, collection: services, value_field: "{{slug}}", search_fields: [title], display_fields: [title], multiple: true, required: false, hint: "The article appears on these service pages." }
@@ -56,6 +58,8 @@ collections:
       - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DD", date_format: "D MMMM YYYY", time_format: false }
       - { name: type, label: Type, widget: select, options: ["Market update", "Appointment", "Mandate", "Announcement", "Regulatory notice", "Event"] }
       - { name: image, label: Photo, widget: image, required: false }
+      - { name: imageAlt, label: Image description, widget: string, required: false }
+      - { name: imageCredit, label: Photo credit, widget: string, required: false }
       - { name: summary, label: Summary, widget: text }
       - { name: body, label: Story, widget: markdown }
       - { name: featured, label: Show first on the home page, widget: boolean, default: false, required: false }

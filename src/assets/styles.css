@@ -674,3 +674,11 @@ h2 { font-size: clamp(1.7rem, 2.6vw, 2.25rem); line-height: 1.12; }
   .track-item { padding: 22px 16px 20px 0; }
   .ind-value { font-size: 1.5rem; }
 }
+
+/* Article figures with photo credit */
+.article-figure { margin: 0; }
+.article-figure .article-image { aspect-ratio: 16 / 9; object-fit: cover; background: #e7eaee; }
+.article-figure figcaption { font-size: 0.75rem; color: #5b6b7b; margin: 0 0 8px; }
+.insight-media img, .news-media img { object-fit: cover; }
+.insight-media img { aspect-ratio: 16 / 9; width: 100%; height: auto; background: #e7eaee; }
+.news-media img { aspect-ratio: 4 / 3; width: 100%; height: auto; background: #e7eaee; }
