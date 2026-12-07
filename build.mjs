@@ -441,7 +441,7 @@ ${closing()}`;
     layout({
       urlPath: "/about/leadership/",
       title: "Board and management | Treasure Capital & Trusts",
-      description: "Board of Directors and management team of Treasure Capital & Trusts Limited, Lagos.",
+      description: "Board of Directors and management team of Treasure Capital & Trusts Limited.",
       body,
       jsonld: [c.ld, ...people],
     })
@@ -460,8 +460,8 @@ ${closing()}`;
     "services/index.html",
     layout({
       urlPath: "/services/",
-      title: "Services | Treasure Capital & Trusts, Lagos",
-      description: "Capital raising and Issuing House services, corporate finance and transaction advisory, and corporate investment advisory, from an SEC-registered firm in Lagos.",
+      title: "Services | Treasure Capital & Trusts",
+      description: "Capital raising and Issuing House services, corporate finance and transaction advisory, and corporate investment advisory, from an SEC-registered firm.",
       body,
       jsonld: [c.ld],
     })
@@ -705,7 +705,7 @@ function buildContact() {
     </aside>
   </div>
 </section>`;
-  write("contact/index.html", layout({ urlPath: "/contact/", title: "Contact Treasure Capital & Trusts | Lagos", description: `Arrange a discussion with Treasure Capital & Trusts. ${S.addressLines.join(", ")}. ${S.phone}.`, body, jsonld: [c.ld] }));
+  write("contact/index.html", layout({ urlPath: "/contact/", title: "Contact Treasure Capital & Trusts", description: `Arrange a discussion with Treasure Capital & Trusts. ${S.addressLines.join(", ")}. ${S.phone}.`, body, jsonld: [c.ld] }));
 
   const thanks = `${pageHead("Thank you, we have your message", "We will review it and contact you within two working days to discuss next steps.")}
 <section class="section"><div class="wrap"><a class="btn" href="/">Back to the home page</a></div></section>`;
