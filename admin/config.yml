@@ -108,6 +108,7 @@ collections:
         options: ["Issuing House", "Corporate Investment Adviser"]
       - { name: order, label: Display order, widget: number, value_type: int }
       - { name: summary, label: Summary (one sentence), widget: text }
+      - { name: menuText, label: Menu description (a few words), widget: string, required: false, hint: "Shown under the service name in the Services drop-down menu." }
       - { name: intro, label: Introduction, widget: text }
       - name: whatWeDo
         label: What we do

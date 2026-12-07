@@ -71,11 +71,22 @@ const sitemap = [];
 // ---------------------------------------------------------------- shared markup
 const markSvg = `<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M3 0H26A14 14 0 0 1 40 14V37A3 3 0 0 1 37 40H14A14 14 0 0 1 0 26V3A3 3 0 0 1 3 0Z" class="leaf-b" fill="#1477C5" transform="translate(6 4) scale(1.12)"/><path d="M3 0H26A14 14 0 0 1 40 14V37A3 3 0 0 1 37 40H14A14 14 0 0 1 0 26V3A3 3 0 0 1 3 0Z" class="leaf-y" fill="#F2D21B" transform="translate(58 14) scale(0.86)"/><path d="M3 0H26A14 14 0 0 1 40 14V37A3 3 0 0 1 37 40H14A14 14 0 0 1 0 26V3A3 3 0 0 1 3 0Z" class="leaf-r" fill="#D7261E" transform="translate(16 56) scale(0.9)"/></svg>`;
 
+// Main menu: About us and Services open into a short list of their pages
 const NAV = [
-  ["/about/", "About"],
-  ["/services/", "Services"],
-  ...(transactions.length ? [["/transactions/", "Transactions"]] : []),
-  ["/insights/", "Insights"],
+  { href: "/about/", label: "About us", match: ["/about/", "/news/", "/careers/", "/documents/"], sub: [
+    ["/about/", "The firm", "Who we are, our registrations and how we work"],
+    ["/about/leadership/#board", "Board of Directors", "The people who govern the firm"],
+    ["/about/leadership/#management", "Management team", "The team that runs it day to day"],
+    ...(news.length ? [["/news/", "Newsroom", "Market updates, appointments and announcements"]] : []),
+    ["/careers/", "Careers", "Working at Treasure Capital"],
+    ...(SHOW_DOCS ? [["/documents/", "Documents", "Reports, policies and disclosures"]] : []),
+  ] },
+  { href: "/services/", label: "Services", match: ["/services/"], sub: [
+    ...services.map((s) => [`/services/${s.slug}/`, s.title, s.menuText || ""]),
+    ["/services/", "All services", "How our three services fit together"],
+  ] },
+  ...(transactions.length ? [{ href: "/transactions/", label: "Transactions", match: ["/transactions/"] }] : []),
+  { href: "/insights/", label: "Insights", match: ["/insights/"] },
 ];
 
 const orgLd = {
@@ -99,19 +110,21 @@ const orgLd = {
 };
 
 function header(active) {
-  const links = NAV.map(
-    ([href, label]) =>
-      `<li><a href="${href}"${active.startsWith(href) ? ' aria-current="page"' : ""}>${label}</a></li>`
-  ).join("");
+  const isOn = (n) => n.match.some((m) => active.startsWith(m));
+  const links = NAV.map((n, i) => {
+    const cur = isOn(n) ? ' aria-current="page"' : "";
+    if (!n.sub) return `<li><a class="nav-top" href="${n.href}"${cur}>${n.label}</a></li>`;
+    return `<li class="has-sub"><a class="nav-top" href="${n.href}"${cur}>${n.label}</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-${i}"><span class="visually-hidden">${n.label} pages</span>${chevronDown}</button>
+        <div class="sub" id="sub-${i}"><ul>${n.sub.map(([h, l, d]) => `<li><a href="${h}"><span class="sub-label">${esc(l)}</span>${d ? `<span class="sub-desc">${esc(d)}</span>` : ""}</a></li>`).join("")}</ul></div></li>`;
+  }).join("");
   return `<a class="skip" href="#main">Skip to content</a>
 ${S.announcement?.enabled && S.announcement.text ? `<div class="announce"><div class="wrap">${esc(S.announcement.text)}${S.announcement.link ? ` <a href="${esc(S.announcement.link)}">${esc(S.announcement.linkText || "Read more")}</a>` : ""}</div></div>` : ""}
-<div class="utility"><div class="wrap utility-inner"><span>Established 2009, Lagos</span><span class="utility-right">${news.length ? `<a class="utility-link" href="/news/">Newsroom</a>` : ""}<span class="utility-reg">SEC registration no. 1599</span><a href="tel:${S.phone.replace(/\s/g, "")}">${esc(S.phone)}</a></span></div></div>
 <header class="site-header${active === "/" ? " is-overlay" : ""}">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="${esc(S.companyName)}, home">${markSvg}<span class="brand-name">Treasure Capital <span class="amp">&amp;</span> Trusts</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
-      <ul>${links}<li><a class="btn btn-small" href="/contact/"${active.startsWith("/contact/") ? ' aria-current="page"' : ""}>Contact</a></li></ul>
+      <ul class="nav-list">${links}<li class="nav-cta"><a class="btn btn-small" href="/contact/"${active.startsWith("/contact/") ? ' aria-current="page"' : ""}>Contact</a></li></ul>
     </nav>
   </div>
 </header>
@@ -221,9 +234,10 @@ const licencePanel = () => `<section class="licences" aria-labelledby="licences-
   </div>
 </section>`;
 
+const chevronDown = `<svg class="chev-down" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const chevron = `<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const serviceRow = (s) => `<li><a class="svc-row" href="/services/${s.slug}/" data-svc="${s.slug}">
-  <span class="svc-title"><span class="svc-reg">SEC: ${esc(s.group)}</span><span class="svc-name">${esc(s.title)}</span></span>
+  <span class="svc-title"><span class="svc-name">${esc(s.title)}</span></span>
   <span class="svc-sum">${esc(s.summary)}</span>
   <span class="svc-go" aria-hidden="true">${chevron}</span>
 </a></li>`;
@@ -268,7 +282,7 @@ const newsItem = (n) => `<article class="news-item">
 
 const indicators = (title = "Market at a glance") => (S.indicators || []).length ? `<section class="indicators patterned" aria-labelledby="ind-h">
   <div class="wrap">
-    <div class="ind-head"><h2 id="ind-h">${esc(title)}</h2><p>Key Nigerian market figures, with the date and source of each.</p></div>
+    <div class="ind-head"><h2 id="ind-h">${esc(title)}</h2></div>
     <dl class="ind-list">${S.indicators.map((i) => `<div class="ind"><dt>${esc(i.label)}</dt><dd class="ind-value">${esc(i.value)}</dd><dd class="ind-meta">${esc(i.asOf)}${i.url ? `, <a href="${esc(i.url)}" rel="noopener">${esc(i.source)}</a>` : i.source ? `, ${esc(i.source)}` : ""}</dd></div>`).join("")}</dl>
   </div>
 </section>` : "";
@@ -321,8 +335,9 @@ ${trackRecord()}
   </div>
 </section>
 <section class="section section-tint">
-  ${serviceShowcase("What we do", "Three services, each under one of our two SEC registrations.")}
+  ${serviceShowcase("What we do", "Three services for organisations that raise, structure and invest capital.")}
 </section>
+${indicators()}
 ${transactions.length ? `<section class="section">
   <div class="wrap">
     <div class="section-head"><h2>Selected transactions</h2><a class="text-link" href="/transactions/">All transactions</a></div>
@@ -349,7 +364,6 @@ ${transactions.length ? `<section class="section">
     <div class="leaders leaders-board">${board().map((l) => leaderCard(l)).join("")}</div>
   </div>
 </section>
-${indicators()}
 ${news.length ? `<section class="section">
   <div class="wrap">
     <div class="section-head"><h2>Latest news</h2><a class="text-link" href="/news/">Newsroom</a></div>
@@ -416,14 +430,14 @@ function buildLeadership() {
     worksFor: { "@type": "Organization", name: S.companyName },
   }));
   const body = `${pageHead("Board and management", "The people who govern Treasure Capital and the team that runs it day to day.", c.html, B("leadership"))}
-<section class="section">
+<section class="section" id="board">
   <div class="wrap">
     <div class="section-head"><h2>Board of Directors</h2></div>
     <div class="leaders leaders-board">${board().map((l) => leaderCard(l, true, "board-")).join("")}</div>
     ${S.companySecretary ? `<p class="secretary"><span>Company Secretary</span> ${esc(S.companySecretary)}</p>` : ""}
   </div>
 </section>
-<section class="section section-tint">
+<section class="section section-tint" id="management">
   <div class="wrap">
     <div class="section-head"><h2>Management team</h2></div>
     <div class="leaders leaders-full">${management().map((l) => leaderCard(l, true)).join("")}</div>
@@ -446,7 +460,7 @@ function buildServices() {
   const c = crumbs([["/", "Home"], ["/services/", "Services"]]);
   const body = `${pageHead("Our services", "Financial and transaction services for organisations raising capital, structuring transactions or making investment decisions.", c.html, B("services"))}
 <section class="section">
-  ${serviceShowcase("Three services", "Each sits under one of our two SEC registrations: Issuing House or Corporate Investment Adviser.", false)}
+  ${serviceShowcase("Three services", "Raising capital, structuring transactions and investing it well, delivered under our registrations with the Securities and Exchange Commission.", false)}
 </section>
 ${licencePanel()}
 ${closing()}`;

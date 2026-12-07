@@ -19,12 +19,47 @@
     });
   }
 
+  // Drop-down menus: open on hover or focus on desktop; the arrow button opens them by click or tap everywhere
+  var subs = Array.prototype.slice.call(document.querySelectorAll(".has-sub"));
+  function closeSubs(except) {
+    subs.forEach(function (li) {
+      if (li === except) return;
+      li.classList.remove("is-open");
+      var b = li.querySelector(".sub-toggle"); if (b) b.setAttribute("aria-expanded", "false");
+    });
+  }
+  subs.forEach(function (li) {
+    var b = li.querySelector(".sub-toggle");
+    if (!b) return;
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = !li.classList.contains("is-open");
+      closeSubs(li);
+      li.classList.toggle("is-open", open);
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    li.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && li.classList.contains("is-open")) { closeSubs(); b.focus(); e.stopPropagation(); }
+    });
+  });
+  document.addEventListener("click", function (e) { if (window.matchMedia("(min-width: 901px)").matches && !e.target.closest(".has-sub")) closeSubs(); });
+  // In the phone menu, open the section the visitor is already in
+  if (window.matchMedia("(max-width: 900px)").matches) {
+    subs.forEach(function (li) {
+      if (li.querySelector('.nav-top[aria-current="page"]')) { li.classList.add("is-open"); li.querySelector(".sub-toggle").setAttribute("aria-expanded", "true"); }
+    });
+  }
+  // A link to a section of the current page closes the menu
+  Array.prototype.forEach.call(document.querySelectorAll(".sub a"), function (a) {
+    a.addEventListener("click", function () { closeSubs(); if (nav && nav.classList.contains("open") && toggle) { setMenu(false); } });
+  });
+
   // Home: transparent header over the hero, solid white once the page scrolls
   var header = document.querySelector(".site-header.is-overlay");
-  var utility = document.querySelector(".utility");
+  var announce = document.querySelector(".announce");
   if (header) {
     var syncHeader = function () {
-      var uh = utility ? utility.offsetHeight + (document.querySelector(".announce") ? document.querySelector(".announce").offsetHeight : 0) : 0;
+      var uh = announce ? announce.offsetHeight : 0;
       header.style.setProperty("--utility-h", Math.max(0, uh - window.scrollY) + "px");
       header.classList.toggle("is-solid", window.scrollY > uh + 8 || (nav && nav.classList.contains("open")));
     };
