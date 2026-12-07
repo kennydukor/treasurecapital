@@ -103,10 +103,10 @@ collections:
         widget: list
         field: { name: item, label: Client type, widget: string }
       - name: mandates
-        label: Typical mandates
+        label: What this covers
         widget: list
         field: { name: item, label: Mandate type, widget: string }
-      - { name: mandatesDraft, label: Mandates still to be confirmed (shows a draft note), widget: boolean, default: false, required: false }
+      - { name: mandatesDraft, label: List still to be confirmed (hidden while draft content is off), widget: boolean, default: false, required: false }
       - { name: seoTitle, label: Search title, widget: string, hint: "Under 60 characters." }
       - { name: seoDescription, label: Search description, widget: text, hint: "Under 155 characters." }
 
@@ -270,9 +270,6 @@ collections:
               - { name: regulator, label: Regulator (full name), widget: string }
               - { name: short, label: Regulator (short), widget: string }
               - { name: type, label: Licence or registration, widget: string }
-              - { name: number, label: Number, widget: string }
-              - { name: date, label: Date registered, widget: string, required: false }
-              - { name: registerUrl, label: Link to public register, widget: string, required: false }
           - { name: regulatoryStatement, label: Footer regulatory statement, widget: text }
           - { name: footerTagline, label: Footer tagline, widget: string, required: false }
           - { name: companySecretary, label: Company Secretary, widget: string, required: false }

@@ -218,9 +218,7 @@ const licencePanel = () => `<section class="licences" aria-labelledby="licences-
     <h2 id="licences-h" class="licences-title">Regulated in Nigeria</h2>
     <dl class="licence-list">${S.licences
       .map(
-        (l) => `<div class="licence"><dt><abbr title="${esc(l.regulator)}">${esc(l.short)}</abbr> ${esc(l.type)}</dt><dd>${esc(l.number)}${l.date ? `, since ${esc(l.date)}` : ""}${
-          l.registerUrl ? ` <a href="${esc(l.registerUrl)}" rel="noopener">Check the register</a>` : ""
-        }</dd></div>`
+        (l) => `<div class="licence"><dt><abbr title="${esc(l.regulator)}">${esc(l.short)}</abbr> ${esc(l.type)}</dt><dd>${esc(l.regulator)}</dd></div>`
       )
       .join("")}</dl>
   </div>
@@ -398,7 +396,7 @@ function buildAbout() {
       <div><dt>Incorporated</dt><dd>${esc(S.incorporated)}, under the Companies and Allied Matters Act</dd></div>
       <div><dt>Company number</dt><dd>${esc(S.rcNumber)}</dd></div>
       <div><dt>Head office</dt><dd>${S.addressLines.map(esc).join(", ")}</dd></div>
-      ${S.licences.map((l) => `<div><dt>${esc(l.type)}</dt><dd>${esc(l.regulator)}, ${esc(l.number)}${l.date ? `, registered ${esc(l.date)}` : ""}</dd></div>`).join("")}
+      ${S.licences.map((l) => `<div><dt>Registered with</dt><dd>${esc(l.regulator)}, as an ${esc(l.type)}</dd></div>`).join("")}
     </dl>
   </div>
 </section>
@@ -487,7 +485,7 @@ ${closing()}`;
       <ul class="ticks">${s.whatWeDo.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       ${s.note ? `<p class="note">${esc(s.note)}</p>` : ""}
       ${s.whoFor?.length ? `<h2>Who it is for</h2><ul class="who">${s.whoFor.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-      ${s.mandates?.length && (SHOW_DRAFTS || !s.mandatesDraft) ? `<h2>Typical mandates</h2>${s.mandatesDraft ? '<p class="draft-note">Draft list: confirm these mandate types before launch.</p>' : ""}<ul class="mandates">${s.mandates.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      ${s.mandates?.length && (SHOW_DRAFTS || !s.mandatesDraft) ? `<h2>What this covers</h2>${s.mandatesDraft ? '<p class="draft-note">Draft list: confirm these mandate types before launch.</p>' : ""}<ul class="mandates">${s.mandates.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
     </div>
     <aside class="service-aside">
       <h2>Discuss this service</h2>
@@ -716,7 +714,7 @@ function buildSimple(name, urlPath) {
   const p = page(name);
   const c = crumbs([["/", "Home"], [urlPath, p.title]]);
   const body = `${pageHead(p.title, "", c.html)}
-<section class="section"><div class="wrap narrow prose">${p.draftNote ? `<p class="draft-note">${esc(p.draftNote)}</p>` : ""}${md(p.body)}</div></section>`;
+<section class="section"><div class="wrap narrow prose">${p.draftNote && SHOW_DRAFTS ? `<p class="draft-note">${esc(p.draftNote)}</p>` : ""}${md(p.body)}</div></section>`;
   write(urlPath.slice(1) + "index.html", layout({ urlPath, title: p.seoTitle, description: p.seoDescription, body, jsonld: [c.ld], noindex: Boolean(p.draftNote) }));
 }
 
