@@ -60,6 +60,9 @@ const ver = (f) => crypto.createHash("md5").update(fs.readFileSync(path.join(ROO
 const CSS_V = ver("styles.css"), JS_V = ver("site.js");
 // Local images get a content version in their URL, so a replaced photo with the same file name is never served stale
 const assetV = (u) => {
+  // Photos linked from Unsplash are served through Netlify's image service on the site's own domain,
+  // so they load even where a network or browser blocks third-party image hosts.
+  if (u && /^https:\/\/images\.unsplash\.com\//.test(u)) return `/.netlify/images?url=${encodeURIComponent(u.split("?")[0])}&w=1600&q=75`;
   if (!u || !u.startsWith("/assets/")) return u;
   const f = path.join(ROOT, "src", u.split("?")[0]);
   if (!fs.existsSync(f)) return u;
@@ -175,7 +178,6 @@ ${noindex ? '<meta name="robots" content="noindex">' : ""}
 <meta property="og:site_name" content="${esc(S.companyName)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B2A47">
-<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

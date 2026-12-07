@@ -5,6 +5,10 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Photos picked from Unsplash in the CMS are fetched and served by Netlify from this site's own domain
+[images]
+  remote_images = ["https://images\\.unsplash\\.com/.*"]
+
 [[headers]]
   for = "/*"
   [headers.values]
