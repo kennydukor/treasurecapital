@@ -633,7 +633,7 @@ ${indicators()}
   </div>
 </section>
 ${closing()}`;
-  write("news/index.html", layout({ urlPath: "/news/", title: "Newsroom | Treasure Capital & Trusts", description: "Market updates, appointments and announcements from Treasure Capital & Trusts Limited, Lagos.", body, jsonld: [c.ld] }));
+  write("news/index.html", layout({ urlPath: "/news/", title: "Newsroom | Treasure Capital & Trusts", description: "Market updates, appointments and announcements from Treasure Capital & Trusts Limited.", body, jsonld: [c.ld] }));
   for (const n of news) {
     const cn = crumbs([["/", "Home"], ["/news/", "Newsroom"], [`/news/${n.slug}/`, n.title]]);
     const ld = { "@context": "https://schema.org", "@type": "NewsArticle", headline: n.title, datePublished: n.date, description: n.summary, publisher: { "@type": "Organization", name: S.companyName } };
