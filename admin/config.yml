@@ -65,32 +65,6 @@ collections:
       - { name: featured, label: Show first on the home page, widget: boolean, default: false, required: false }
       - { name: draft, label: Draft (shown only while draft content is on), widget: boolean, default: false, required: false }
 
-  # ------------------------------------------------------------ Transactions
-  - name: transactions
-    label: Transactions
-    label_singular: Transaction
-    folder: content/transactions
-    format: json
-    extension: json
-    create: true
-    slug: "{{slug}}"
-    identifier_field: issuer
-    summary: "{{issuer}}: {{instrument}} ({{year}})"
-    fields:
-      - { name: issuer, label: Client or issuer, widget: string, hint: "Use a description such as 'A state government' if the client must not be named." }
-      - { name: instrument, label: Instrument or mandate, widget: string }
-      - name: category
-        label: Category
-        widget: select
-        options: ["Capital raising", "Corporate finance", "Investment advisory"]
-      - { name: year, label: Year, widget: string }
-      - { name: role, label: Our role, widget: string }
-      - { name: logo, label: Client logo, widget: image, required: false, hint: "PNG or SVG on a transparent or white background. Leave empty if the client is not named." }
-      - { name: service, label: Service, widget: relation, collection: services, value_field: "{{slug}}", search_fields: [title], display_fields: [title], required: false }
-      - { name: featured, label: Feature on the home page, widget: boolean, default: false, required: false }
-      - { name: order, label: Display order, widget: number, value_type: int, default: 10 }
-      - { name: sample, label: Sample entry (remove before launch), widget: boolean, default: false, required: false }
-
   # ------------------------------------------------------------ Services
   - name: services
     label: Services
@@ -273,7 +247,7 @@ collections:
         file: content/settings.json
         format: json
         fields:
-          - { name: showDraftContent, label: Show draft content (sample transactions and unconfirmed mandates), widget: boolean, default: true, hint: "Turn off before launch. Sections with no confirmed content then disappear." }
+          - { name: showDraftContent, label: Show draft content (unconfirmed mandates and draft news), widget: boolean, default: true, hint: "Turn off before launch. Sections with no confirmed content then disappear." }
           - { name: companyName, label: Company name, widget: string }
           - { name: shortName, label: Short name, widget: string }
           - { name: siteUrl, label: Site address, widget: string }
@@ -300,6 +274,7 @@ collections:
               - { name: date, label: Date registered, widget: string, required: false }
               - { name: registerUrl, label: Link to public register, widget: string, required: false }
           - { name: regulatoryStatement, label: Footer regulatory statement, widget: text }
+          - { name: footerTagline, label: Footer tagline, widget: string, required: false }
           - { name: companySecretary, label: Company Secretary, widget: string, required: false }
           - { name: patternImage, label: Adire pattern tile, widget: image, hint: "Seamless square tile, white lines on a transparent background (SVG or PNG). Shown faintly on navy sections." }
           - name: indicators
@@ -341,7 +316,6 @@ collections:
               - { name: about, label: About, widget: object, fields: [{ name: image, label: Photo, widget: image, required: false }] }
               - { name: leadership, label: Board and management, widget: object, fields: [{ name: image, label: Photo, widget: image, required: false }] }
               - { name: services, label: Services, widget: object, fields: [{ name: image, label: Photo, widget: image, required: false }] }
-              - { name: transactions, label: Transactions, widget: object, fields: [{ name: image, label: Photo, widget: image, required: false }] }
               - { name: insights, label: Insights, widget: object, fields: [{ name: image, label: Photo, widget: image, required: false }] }
               - { name: contact, label: Contact, widget: object, fields: [{ name: image, label: Photo, widget: image, required: false }] }
               - { name: news, label: Newsroom, widget: object, fields: [{ name: image, label: Photo, widget: image, required: false }] }

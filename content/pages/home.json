@@ -7,10 +7,10 @@
   "heroImageAlt": "City skyline across calm water at dawn",
   "audiences": [
     "Corporates and privately owned businesses",
-    "Federal, state and local government institutions",
-    "Banks and other financial institutions",
-    "Pension funds, insurers and other institutional investors",
-    "Organisations seeking capital or evaluating investments"
+    "Public-sector organisations and government institutions",
+    "Financial institutions",
+    "Institutional investors",
+    "Organisations seeking capital or evaluating investment opportunities"
   ],
   "closingTitle": "Let's discuss your financial requirements.",
   "closingText": "If your organisation is considering a capital raise, evaluating a transaction or needs support with an investment matter, we would be pleased to hear from you.",
@@ -24,11 +24,6 @@
       "value": "No. 1599",
       "label": "SEC registration as Issuing House and Corporate Investment Adviser",
       "draft": false
-    },
-    {
-      "value": "[—]",
-      "label": "Mandates completed since 2009 (to confirm)",
-      "draft": true
     }
   ],
   "statement": "We work with companies, governments and institutions on decisions that shape their balance sheets: raising capital, structuring transactions and deploying financial resources.",

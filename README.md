@@ -2,7 +2,7 @@
 
 Static website for treasurecapitalng.com, hosted on Netlify. Staff edit content in Decap CMS at `/admin/`.
 
-- **Content** lives in `content/` as JSON files (one file per service, person, transaction and article).
+- **Content** lives in `content/` as JSON files (one file per service, person, article and news item).
 - **Design** is in `src/assets/styles.css`. The logo mark is redrawn as SVG in `src/assets/mark.svg`.
 - **Build**: `build.mjs` turns the content into plain HTML in `dist/`. Its only dependency is `marked`.
 - No server code and no database, so there is nothing on the server for an attacker to exploit.
@@ -26,7 +26,6 @@ Go to `https://treasurecapitalng.com/admin/` and log in. Publishing uses an edit
 | --- | --- |
 | Insights | Articles, with topic, cover image and the service pages they appear on. Tick **Hide from site** to keep a draft offline. |
 | Newsroom | Appointments, mandates, announcements and notices. **Show first on the home page** puts an item in "Latest news". |
-| Transactions | Deals, with client logo, our role, year, related service and **Feature on the home page**. No transaction values. Untick **Sample entry** on real ones. |
 | Services | The service pages: text, who it is for, typical mandates, client questions and banner photo. |
 | Board and management | Portraits, roles and biographies; choose Board, Management or both. |
 | Careers | Open roles. A role disappears after its closing date or when **Open for applications** is unticked. |
@@ -38,11 +37,10 @@ While a page's **Draft note** is filled in, the page shows a yellow banner and i
 
 ## Before launch: replace the placeholders
 
-While **Settings → Show draft content** is on, sample transactions and unconfirmed mandate lists appear with yellow labels, so the client can review them. Turn it off for launch: anything still marked as a sample is then hidden. If no confirmed transactions remain, the Transactions page link and home section disappear too.
+While **Settings → Show draft content** is on, unconfirmed mandate lists and draft news appear with yellow labels, so the client can review them. Turn it off for launch. The client chose not to show a transactions page; the home page lists the kinds of clients served instead (Pages → Home page → Who we work with).
 
-- [ ] Track record figures on the home page (Pages → Home page → Track record figures): value of offers and transactions advised, and number of mandates. Untick **Still to be confirmed** on each.
+- [ ] Track record figures on the home page (Pages → Home page → Track record figures).
 - [ ] Licence and registration numbers (Settings → Licences)
-- [ ] The six sample transactions. The build prints a warning while any remain.
 - [ ] Portrait of Simon Ogbe-Ogboyi (Board and management)
 - [ ] Confirm the enquiries email (currently `info@treasurecapitalng.com`, from the company letterhead)
 - [ ] LinkedIn links for the company and the directors

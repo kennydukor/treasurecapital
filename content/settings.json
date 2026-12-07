@@ -25,7 +25,7 @@
       "registerUrl": "https://sec.gov.ng"
     }
   ],
-  "regulatoryStatement": "Treasure Capital & Trusts Limited is registered with the Securities and Exchange Commission, Nigeria, as an Issuing House and Corporate Investment Adviser (registration no. 1599). The company operates within the scope of its applicable regulatory approvals and requirements.",
+  "regulatoryStatement": "Treasure Capital & Trusts Limited is registered with the Securities and Exchange Commission, Nigeria, as an Issuing House and Corporate Investment Adviser. The company operates within the scope of its applicable regulatory approvals and requirements.",
   "engagementSteps": [
     {
       "title": "Initial discussion",
@@ -129,5 +129,6 @@
       "source": "Nairametrics, DMO results",
       "url": "https://nairametrics.com/?p=556277"
     }
-  ]
+  ],
+  "footerTagline": "Financial Solutions. Capital Markets. Transaction Structuring."
 }

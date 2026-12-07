@@ -132,30 +132,22 @@ ${S.announcement?.enabled && S.announcement.text ? `<div class="announce"><div c
 }
 
 function footer() {
+  // Footer follows the content document: name, tagline, main links, regulatory statement, copyright
+  const links = [["/", "Home"], ["/about/", "About Us"], ["/services/", "Our Services"], ["/insights/", "Insights"], ["/contact/", "Contact Us"]];
   return `<footer class="site-footer patterned">
   <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <a class="brand brand-footer" href="/">${markSvg}<span class="brand-name">Treasure Capital <span class="amp">&amp;</span> Trusts</span></a>
-        <address>${S.addressLines.map(esc).join("<br>")}</address>
+    <div class="footer-top">
+      <div class="footer-id">
+        <a class="brand brand-footer" href="/" aria-label="${esc(S.companyName)}, home">${markSvg}<span class="brand-name">Treasure Capital <span class="amp">&amp;</span> Trusts</span></a>
+        <p class="footer-name">${esc(S.companyName)}</p>
+        ${S.footerTagline ? `<p class="footer-tagline">${esc(S.footerTagline)}</p>` : ""}
       </div>
-      <div>
-        <h2 class="footer-h">Firm</h2>
-        <ul><li><a href="/about/">About</a></li><li><a href="/about/leadership/">Board and management</a></li>${transactions.length ? '<li><a href="/transactions/">Transactions</a></li>' : ""}<li><a href="/insights/">Insights</a></li>${news.length ? '<li><a href="/news/">Newsroom</a></li>' : ""}<li><a href="/careers/">Careers</a></li>${SHOW_DOCS ? '<li><a href="/documents/">Documents</a></li>' : ""}</ul>
-      </div>
-      <div>
-        <h2 class="footer-h">Services</h2>
-        <ul>${services.map((s) => `<li><a href="/services/${s.slug}/">${esc(s.title)}</a></li>`).join("")}</ul>
-      </div>
-      <div>
-        <h2 class="footer-h">Contact</h2>
-        <ul><li><a href="tel:${S.phone.replace(/\s/g, "")}">${esc(S.phone)}</a></li><li><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></li><li>${esc(S.officeHours)}</li>${S.social?.linkedin ? `<li><a href="${esc(S.social.linkedin)}" rel="noopener">LinkedIn</a></li>` : ""}${S.social?.x ? `<li><a href="${esc(S.social.x)}" rel="noopener">X (Twitter)</a></li>` : ""}</ul>
-      </div>
+      <nav class="footer-nav" aria-label="Footer"><ul>${links.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join("")}</ul></nav>
     </div>
     <p class="regulatory">${esc(S.regulatoryStatement)}</p>
     <div class="footer-base">
-      <p>&copy; ${YEAR} ${esc(S.companyName)}. ${esc(S.rcNumber)}.</p>
-      <ul><li><a href="/privacy/">Privacy notice</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/sitemap.xml">Sitemap</a></li><li><a href="#main" class="to-top">Back to top</a></li></ul>
+      <p>&copy; ${esc(S.companyName)}. All rights reserved.</p>
+      <ul><li><a href="/privacy/">Privacy notice</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul>
     </div>
   </div>
 </footer>`;
@@ -384,7 +376,7 @@ ${closing()}`;
 }
 
 function buildAbout() {
-  const c = crumbs([["/", "Home"], ["/about/", "About"]]);
+  const c = crumbs([["/", "Home"], ["/about/", "About us"]]);
   const body = `${pageHead(about.title, about.intro, c.html, B("about"))}
 <section class="section">
   <div class="wrap about-grid">
@@ -421,7 +413,7 @@ ${closing()}`;
 }
 
 function buildLeadership() {
-  const c = crumbs([["/", "Home"], ["/about/", "About"], ["/about/leadership/", "Board and management"]]);
+  const c = crumbs([["/", "Home"], ["/about/", "About us"], ["/about/leadership/", "Board and management"]]);
   const people = leaders.map((l) => ({
     "@context": "https://schema.org",
     "@type": "Person",
@@ -429,7 +421,7 @@ function buildLeadership() {
     jobTitle: l.role,
     worksFor: { "@type": "Organization", name: S.companyName },
   }));
-  const body = `${pageHead("Board and management", "The people who govern Treasure Capital and the team that runs it day to day.", c.html, B("leadership"))}
+  const body = `${pageHead("Board and management", "", c.html, B("leadership"))}
 <section class="section" id="board">
   <div class="wrap">
     <div class="section-head"><h2>Board of Directors</h2></div>
