@@ -28,3 +28,7 @@
 # The client chose not to show a transactions page
 /transactions/*   /about/   301
 /transactions     /about/   301
+
+# Appointment news removed at the client's request
+/news/akinola-damilare-joins/*   /about/leadership/#management   301
+/news/akinola-damilare-joins     /about/leadership/#management   301
